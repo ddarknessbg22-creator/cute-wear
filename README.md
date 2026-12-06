@@ -9,6 +9,10 @@ order; you publish dresses from a built-in owner studio.
 **Live:** https://ddarknessbg22-creator.github.io/cute-wear/
 **Studio:** https://ddarknessbg22-creator.github.io/cute-wear/admin.html
 
+Hosting is portable: the site is plain static files plus a `_headers` file, so it
+runs unchanged on Cloudflare Pages, Netlify or GitHub Pages. See
+[Hosting](#hosting) below.
+
 ---
 
 ## How it works
@@ -88,6 +92,51 @@ authorised by **GitHub itself**:
   every write.
 
 This is a genuine authorisation boundary rather than an obfuscated URL.
+
+---
+
+## Hosting
+
+Any static host works. The only rule is that it must build from **this GitHub
+repository** — not from files uploaded by hand — because the studio publishes by
+committing to GitHub, and the host needs to see that commit.
+
+### Cloudflare Pages (recommended)
+
+Free, unlimited bandwidth, free SSL, global CDN.
+
+1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
+2. Authorise Cloudflare for GitHub and pick the `cute-wear` repository
+3. Build settings:
+   - Framework preset: **None**
+   - Build command: *(leave empty)*
+   - Build output directory: **`/`**
+4. **Save and Deploy**
+
+You get `https://cute-wear.pages.dev`, or `https://<project>.pages.dev`.
+
+### Netlify
+
+Free, 100 GB/month. Same flow: **Add new site → Import an existing project →
+GitHub → `cute-wear`**, build command empty, publish directory `/`.
+
+### Custom domain
+
+Buy the domain anywhere (`.app`, `.xyz`, `.shop`, `.com` — none are free), then
+in Cloudflare Pages: **Custom domains → Set up a domain** and follow the DNS
+instruction. HTTPS is automatic.
+
+The studio keeps working on any domain — it detects the repository from the
+GitHub Pages address, otherwise falls back to the default in `admin.js`, and the
+*Repository* field in the studio lets you set it manually.
+
+### GitHub Pages (current)
+
+Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
+
+> Note: GitHub Pages serves the project under `/cute-wear/`, so use relative
+> paths in HTML (this project does). On a custom domain the site sits at the
+> root instead.
 
 ---
 
