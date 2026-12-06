@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cute Wear - Discover beautiful dresses handpicked with love. Elegant boutique fashion for every occasion.">
+    <meta name="theme-color" content="#FDF6F0">
+    <title>Cute Wear | Find Your Perfect Style</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="header" role="banner">
+        <nav class="nav container" aria-label="Main navigation">
+            <a href="/" class="logo" aria-label="Cute Wear Home">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <span class="logo-text">Cute Wear</span>
+            </a>
+
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="list">
+                <li><a href="/" class="nav-link active" aria-current="page">Home</a></li>
+                <li><a href="#collection" class="nav-link">Collection</a></li>
+                <li><a href="#new-arrivals" class="nav-link">New Arrivals</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="https://www.facebook.com/cutewear" class="nav-link nav-link--social" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                    </svg>
+                </a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main role="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 id="hero-title" class="hero-title">Find Your Perfect Style</h1>
+                    <p class="hero-subtitle">Discover beautiful outfits, handpicked with love</p>
+                    <a href="#collection" class="btn btn--primary btn--large">Browse Collection</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Welcome Section -->
+        <section class="welcome" aria-labelledby="welcome-title">
+            <div class="container">
+                <div class="welcome-content">
+                    <h2 id="welcome-title" class="section-title">Welcome to Cute Wear</h2>
+                    <div class="welcome-text">
+                        <p>We believe every woman deserves to feel beautiful and confident. Our curated collection features elegant dresses for every occasion — from casual daywear to stunning evening gowns.</p>
+                        <p>Each piece is carefully selected for quality, comfort, and timeless style. Browse our collection and find the dress that speaks to you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Dresses -->
+        <section class="featured" aria-labelledby="featured-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="featured-title" class="section-title">Featured Dresses</h2>
+                    <a href="#collection" class="btn btn--outline">View All</a>
+                </div>
+                <div class="product-grid" id="featured-grid" role="list" aria-label="Featured dresses">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- New Arrivals -->
+        <section class="new-arrivals" id="new-arrivals" aria-labelledby="new-arrivals-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="new-arrivals-title" class="section-title">New Arrivals</h2>
+                    <a href="#collection" class="btn btn--outline">View All</a>
+                </div>
+                <div class="product-grid" id="new-arrivals-grid" role="list" aria-label="New arrival dresses">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Collection / Catalogue -->
+        <section class="collection" id="collection" aria-labelledby="collection-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="collection-title" class="section-title">Our Collection</h2>
+                </header>
+
+                <div class="collection-toolbar" role="search" aria-label="Product filters and search">
+                    <div class="search-wrapper">
+                        <label for="search-input" class="visually-hidden">Search dresses</label>
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="M21 21l-4.35-4.35"></path>
+                        </svg>
+                        <input type="search" id="search-input" class="search-input" placeholder="Search dresses..." aria-label="Search dresses by name">
+                    </div>
+                    <div class="filter-group" role="group" aria-labelledby="filter-label">
+                        <span id="filter-label" class="visually-hidden">Filter by category</span>
+                        <button class="filter-btn active" data-filter="all" aria-pressed="true">All Dresses</button>
+                        <button class="filter-btn" data-filter="new" aria-pressed="false">New Arrivals</button>
+                        <button class="filter-btn" data-filter="casual" aria-pressed="false">Casual Wear</button>
+                        <button class="filter-btn" data-filter="party" aria-pressed="false">Party Wear</button>
+                        <button class="filter-btn" data-filter="traditional" aria-pressed="false">Traditional Wear</button>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="collection-grid" role="list" aria-label="All dresses">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <div class="no-results" id="no-results" hidden>
+                    <p>No dresses match your search. Try a different filter or search term.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <h2 id="contact-title" class="section-title">Get in Touch</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Ready to Order?</h3>
+                        <p>Found something you love? Contact us directly to place your order or ask any questions.</p>
+                        <div class="contact-methods">
+                            <a href="https://m.me/cutewear" class="contact-method" target="_blank" rel="noopener noreferrer" aria-label="Message us on Facebook Messenger">
+                                <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12c0-5.52-4.48-10-10-10z"/>
+                                </svg>
+                                <span>Facebook Messenger</span>
+                            </a>
+                            <a href="https://wa.me/8801XXXXXXXXX" class="contact-method" target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp">
+                                <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.466-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.471.099-.174.05-.372-.025-.52-.075-.149-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-.468-1.099 10.502 10.502 0 01-.657-1.931c-.309-1.133-.078-1.826.528-2.038.918-.334 1.507-.847 1.74-1.134.253-.312.343-.653.472-1.065.243-.779.248-1.88.08-2.571-.168-.692-.736-1.425-1.435-1.425-.918 0-1.656.609-1.834 1.372-.072.309-.154.632-.17.952-.19 3.86-1.787 7.168-2.707 8.495-.944 1.359-2.418 1.473-2.842 1.145-.502-.378-1.14-.89-1.283-1.42-.242-.85.175-1.595.632-2.167.557-.68 1.083-1.123 1.371-1.342.193-.146.367-.172.537-.172.282 0 .608.068 1.023.254.889.397 1.305 1.158 1.305 2.06 0 .697-.134 1.239-.383 1.713-.218.413-.63.763-1.082 1.23-.575.595-1.435 1.275-2.73 2.123-.726.476-1.026.768-1.123.89-.097.123-.267.257-.498.398-.243.148-.36.197-.498.197-.148 0-.31-.027-.46-.081-.556-.172-1.22-.692-1.22-2.005 0-1.14.375-2.223 1.343-3.07.556-.488 1.344-.97 1.516-1.254.264-.432.266-.767.15-.926-.117-.17-.403-.32-.71-.32-.207 0-.468.06-.727.172-.655.286-1.678 1.195-1.678 2.627 0 .98.387 1.947 1.034 2.53.556.5.93 1.08 1.188 1.677.356.797.356 1.903-.06 2.438-.17.22-.403.405-.696.543-.272.124-.696.096-1.053-.073-.653-.296-1.646-.84-1.646-1.977 0-.873.583-1.652 1.592-2.31.532-.347 1.218-.656 1.544-.74.577-.149 1.153-.197 1.48-.087.635.208 1.49.558 1.646 1.08.083.272.074.504-.025.713-.148.297-.608.767-1.406 1.533-.616.594-1.48 1.35-1.48 2.207 0 1.14.397 2.223 1.343 3.07 1.034.94 2.186 1.71 3.527 2.294.877.382 1.557.372 2.123-.087.566-.458.736-1.435.736-2.123 0-.577-.103-1.113-.297-1.646-.21-.594-.627-1.112-1.314-1.533-.86-.53-1.984-.827-2.852-.827-.498 0-.87.127-1.13.372-.498.446-.748 1.23-.748 2.106 0 .627.172 1.223.472 1.747.468.778 1.09 1.707 1.09 2.626 0 1.14-.594 2.295-1.444 2.946-.517.386-1.073.526-1.544.526-.234 0-.497-.042-.75-.123-.577-.173-1.713-.926-1.713-2.045 0-.71.155-1.248.446-1.733.254-.433.827-.835 1.413-1.005.282-.084.523-.113.828-.113.432 0 .653.097.727.227.21.383.09.817-.173 1.164-.263.334-.788.84-1.04 1.498-.263.67-.247 1.313.123 1.79.577.74 1.593 1.218 2.045 1.407.403.173.736.182.926.105.61-.227 1.034-.767 1.22-1.45.173-.61.148-1.413-.148-2.026-.198-.403-.608-.778-1.082-.966m-.003-3.253c.754-.173 1.33-.272 1.79-.198.468.074.748.208.87.398.148.198.148.373-.123.533-.543.309-1.073.282-1.435.086-.368-.198-.543-.61-.643-.926-.123-.363-.131-.713.04-.917.168-.198.509-.525.99-.71.834-.312 2.01-.74 2.866-1.073.867-.334 1.557-.575 2.026-.74.468-.166.87-.249 1.164-.123.403.173.594.51.594.926 0 .74-.627 1.472-1.444 1.472-.655 0-1.145-.132-1.467-.382-.334-.264-.556-.754-.458-1.164.099-.403.372-.817.655-.926.298-.106.577-.148.828-.148.432 0 .674.113.75.312.075.227-.148.577-.382.926-.234.335-.655.667-.99.754-.334.084-.576-.025-.71-.312-.135-.298-.04-.748.13-.952.207-.248.556-.412.727-.412.253 0 .503.074.655.227.15.148.243.297.227.458-.017.16-.373.334-.827.413-.453.075-.727-.106-.828-.297-.099-.182-.106-.356-.106-.556 0-.468.372-.807.927-.927.543-.116 1.195-.068 1.516.234.383.373.472.989.472 1.36 0 .655-.412 1.074-1.13 1.188-.468.099-.747.05-.87-.297-.123-.348-.017-.778.312-1.023.468-.373 1.473-.97 1.473-2.026 0-.907-.542-1.804-1.646-2.167-.644-.21-.91-.297-1.013-.297-.433 0-.71.113-.75.312-.04.198-.106.58-.313.97-.233.422-.747.767-1.099.794-.356.027-.835-.297-1.082-.655-.446-.627-.347-1.36.234-1.842.21-.166.632-.207 1.023-.113.397.099.632.298.727.556.099.273.074.576-.074.74-.148.165-.556.297-.87.234-.413-.074-.748-.227-1.04-.446-.298-.227-.51-.674-.51-1.074 0-.363.075-.644.227-.97.134-.328.468-.556.792-.556.173 0 .334.067.472.208.15.148.21.398.148.644-.05.21-.382.422-.767.556-.397.135-.669.148-.792.04-.123-.107-.21-.357-.21-.594 0-.433.254-.778.696-.917.234-.083.523-.123.828-.123.383 0 .633.083.71.234.182.422-.157 1.073-.543 1.328-.403.272-.754.309-1.04-.025-1.33-.282-.298-.628-.254-.87.123-.263.383-.32.917-.32 1.37 0 .328.068.655.208.952.282.58.754.84 1.053.84.243 0 .633-.248.75-.674.123-.433-.075-.768-.372-.97zm-8.43 1.845c.446.308 1.053.557 1.292.557.468 0 .834-.116 1.082-.334.248-.21.348-.526.234-.827-.207-.382-.736-.754-1.053-.754-.402 0-.952.347-1.27.754-.318.402-.272.713.05.827z"/>
+                                </svg>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="contact-form-wrapper">
+                        <form class="contact-form" id="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
+                            <h3>Send Us a Message</h3>
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" required autocomplete="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required autocomplete="email">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number (Optional)</label>
+                                <input type="tel" id="phone" name="phone" autocomplete="tel">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" required placeholder="Tell us about the dress you're interested in..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo" aria-label="Cute Wear Home">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="logo-text">Cute Wear</span>
+                    </a>
+                    <p class="footer-tagline">Elegant dresses handpicked with love</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/cutewear" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/cutewear" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="https://wa.me/8801XXXXXXXXX" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.466-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.471.099-.174.05-.372-.025-.52-.075-.149-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-.468-1.099 10.502 10.502 0 01-.657-1.931c-.309-1.133-.078-1.826.528-2.038.918-.334 1.507-.847 1.74-1.134.253-.312.343-.653.472-1.065.243-.779.248-1.88.08-2.571-.168-.692-.736-1.425-1.435-1.425-.918 0-1.656.609-1.834 1.372-.072.309-.154.632-.17.952-.19 3.86-1.787 7.168-2.707 8.495-.944 1.359-2.418 1.473-2.842 1.145-.502-.378-1.14-.89-1.283-1.42-.242-.85.175-1.595.632-2.167.557-.68 1.083-1.123 1.371-1.342.193-.146.367-.172.537-.172.282 0 .608.068 1.023.254.889.397 1.305 1.158 1.305 2.06 0 .697-.134 1.239-.383 1.713-.218.413-.63.763-1.082 1.23-.575.595-1.435 1.275-2.73 2.123-.726.476-1.026.768-1.123.89-.097.123-.267.257-.498.398-.243.148-.36.197-.498.197-.148 0-.31-.027-.46-.081-.556-.172-1.22-.692-1.22-2.005 0-1.14.375-2.223 1.343-3.07.556-.488 1.344-.97 1.516-1.254.264-.432.266-.767.15-.926-.117-.17-.403-.32-.71-.32-.207 0-.468.06-.727.172-.655.286-1.678 1.195-1.678 2.627 0 .98.387 1.947 1.034 2.53.556.5.93 1.08 1.188 1.677.356.797.356 1.903-.06 2.438-.17.22-.403.405-.696.543-.272.124-.696.096-1.053-.073-.653-.296-1.646-.84-1.646-1.977 0-.873.583-1.652 1.592-2.31.532-.347 1.218-.656 1.544-.74.577-.149 1.153-.197 1.48-.087.635.208 1.49.558 1.646 1.08.083.272.074.504-.025.713-.148.297-.608.767-1.406 1.533-.616.594-1.48 1.35-1.48 2.207 0 1.14.397 2.223 1.343 3.07 1.034.94 2.186 1.71 3.527 2.294.877.382 1.557.372 2.123-.087.566-.458.736-1.435.736-2.123 0-.577-.103-1.113-.297-1.646-.21-.594-.627-1.112-1.314-1.533-.86-.53-1.984-.827-2.852-.827-.498 0-.87.127-1.13.372-.498.446-.748 1.23-.748 2.106 0 .627.172 1.223.472 1.747.468.778 1.09 1.707 1.09 2.626 0 1.14-.594 2.295-1.444 2.946-.517.386-1.073.526-1.544.526-.234 0-.497-.042-.75-.123-.577-.173-1.713-.926-1.713-2.045 0-.71.155-1.248.446-1.733.254-.433.827-.835 1.413-1.005.282-.084.523-.113.828-.113.432 0 .653.097.727.227.21.383.09.817-.173 1.164-.263.334-.788.84-1.04 1.498-.263.67-.247 1.313.123 1.79.577.74 1.593 1.218 2.045 1.407.403.173.736.182.926.105.61-.227 1.034-.767 1.22-1.45.173-.61.148-1.413-.148-2.026-.198-.403-.608-.778-1.082-.966m-.003-3.253c.754-.173 1.33-.272 1.79-.198.468.074.748.208.87.398.148.198.148.373-.123.533-.543.309-1.073.282-1.435.086-.368-.198-.543-.61-.643-.926-.123-.363-.131-.713.04-.917.168-.198.509-.525.99-.71.834-.312 2.01-.74 2.866-1.073.867-.334 1.557-.575 2.026-.74.468-.166.87-.249 1.164-.123.403.173.594.51.594.926 0 .74-.627 1.472-1.444 1.472-.655 0-1.145-.132-1.467-.382-.334-.264-.556-.754-.458-1.164.099-.403.372-.817.655-.926.298-.106.577-.148.828-.148.432 0 .674.113.75.312.075.227-.148.577-.382.926-.234.335-.655.667-.99.754-.334.084-.576-.025-.71-.312-.135-.298-.04-.748.13-.952.207-.248.556-.412.727-.412.253 0 .503.074.655.227.15.148.243.297.227.458-.017.16-.373.334-.827.413-.453.075-.727-.106-.828-.297-.099-.182-.106-.356-.106-.556 0-.468.372-.807.927-.927.543-.116 1.195-.068 1.516.234.383.373.472.989.472 1.36 0 .655-.412 1.074-1.13 1.188-.468.099-.747.05-.87-.297-.123-.348-.017-.778.312-1.023.468-.373 1.473-.97 1.473-2.026 0-.907-.542-1.804-1.646-2.167-.644-.21-.91-.297-1.013-.297-.433 0-.71.113-.75.312-.04.198-.106.58-.313.97-.233.422-.747.767-1.099.794-.356.027-.835-.297-1.082-.655-.446-.627-.347-1.36.234-1.842.21-.166.632-.207 1.023-.113.397.099.632.298.727.556.099.273.074.576-.074.74-.148.165-.556.297-.87.234-.413-.074-.748-.227-1.04-.446-.298-.227-.51-.674-.51-1.074 0-.363.075-.644.227-.97.134-.328.468-.556.792-.556.173 0 .334.067.472.208.15.148.21.398.148.644-.05.21-.382.422-.767.556-.397.135-.669.148-.792.04-.123-.107-.21-.357-.21-.594 0-.433.254-.778.696-.917.234-.083.523-.123.828-.123.383 0 .633.083.71.234.182.422-.157 1.073-.543 1.328-.403.272-.754.309-1.04-.025-1.33-.282-.298-.628-.254-.87.123-.263.383-.32.917-.32 1.37 0 .328.068.655.208.952.282.58.754.84 1.053.84.243 0 .633-.248.75-.674.123-.433-.075-.768-.372-.97zm-8.43 1.845c.446.308 1.053.557 1.292.557.468 0 .834-.116 1.082-.334.248-.21.348-.526.234-.827-.207-.382-.736-.754-1.053-.754-.402 0-.952.347-1.27.754-.318.402-.272.713.05.827z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <nav aria-label="Footer navigation">
+                        <ul>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="#collection">Collection</a></li>
+                            <li><a href="#new-arrivals">New Arrivals</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="footer-info">
+                    <h4>Business Info</h4>
+                    <address>
+                        <p>Cute Wear Boutique</p>
+                        <p>Dhaka, Bangladesh</p>
+                        <p><a href="mailto:hello@cutewear.com">hello@cutewear.com</a></p>
+                        <p><a href="tel:+8801XXXXXXXXX">+880 1XXX XXXXXX</a></p>
+                    </address>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Cute Wear. All rights reserved.</p>
+                <p class="footer-credit">Built with care for your boutique</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <dialog class="product-modal" id="product-modal" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-overlay" tabindex="-1"></div>
+        <div class="modal-content" role="document">
+            <button class="modal-close" aria-label="Close product details">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal-body">
+                <div class="modal-gallery">
+                    <div class="main-image-wrapper">
+                        <img id="modal-main-image" src="" alt="" class="modal-main-image">
+                    </div>
+                    <div class="thumbnails" id="modal-thumbnails" role="list" aria-label="Product image thumbnails">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="modal-info">
+                    <span class="modal-category" id="modal-category"></span>
+                    <h2 id="modal-title" class="modal-title"></h2>
+                    <p class="modal-price" id="modal-price"></p>
+                    <p class="modal-description" id="modal-description"></p>
+                    <div class="modal-details">
+                        <div class="detail-group">
+                            <label>Available Sizes:</label>
+                            <div class="size-chips" id="modal-sizes"></div>
+                        </div>
+                        <div class="detail-group">
+                            <label>Available Colors:</label>
+                            <div class="color-chips" id="modal-colors"></div>
+                        </div>
+                        <div class="detail-group">
+                            <label>Status:</label>
+                            <span class="status-badge" id="modal-status"></span>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn--primary btn--large contact-order-btn" id="modal-contact-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            Contact to Order
+                        </button>
+                        <a href="https://wa.me/8801XXXXXXXXX" class="btn btn--outline btn--large" target="_blank" rel="noopener noreferrer" id="modal-whatsapp-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.466-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.471.099-.174.05-.372-.025-.52-.075-.149-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/>
+                            </svg>
+                            WhatsApp Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

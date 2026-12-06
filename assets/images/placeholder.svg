@@ -1,0 +1,10 @@
+<svg width="600" height="800" viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="800" fill="#F5EDE3"/>
+  <g opacity="0.3">
+    <path d="M300 200 L200 400 L400 400 Z" fill="#E8B4B8"/>
+    <path d="M300 400 L200 600 L400 600 Z" fill="#E8B4B8"/>
+    <circle cx="300" cy="300" r="50" fill="#E8B4B8"/>
+  </g>
+  <text x="300" y="420" font-family="Georgia, serif" font-size="24" fill="#999999" text-anchor="middle" font-weight="500">Cute Wear</text>
+  <text x="300" y="455" font-family="Georgia, serif" font-size="16" fill="#BBBBBB" text-anchor="middle">Dress Image</text>
+</svg>
