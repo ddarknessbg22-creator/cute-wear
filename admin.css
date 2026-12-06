@@ -200,6 +200,23 @@
 
 .gate-advanced .field-row { margin-top: var(--space-md); }
 
+.gate-error p { margin-bottom: var(--space-sm); }
+.gate-error p:last-of-type { margin-bottom: var(--space-sm); }
+
+.gate-error a {
+  display: inline-block;
+  font-weight: 500;
+  color: #8F4038;
+  text-decoration: underline;
+  min-height: 44px;
+  line-height: 44px;
+}
+
+.studio-status a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .gate-error {
   margin-top: var(--space-md);
   padding: var(--space-md);

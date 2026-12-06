@@ -32,6 +32,16 @@ belongs to you. One key is enough, and you only do this once per device.
 6. Press **Generate token** and copy it. It starts with `github_pat_`
 7. Paste it into the Studio and press **Connect**
 
+> **The two settings that matter.** If the Studio ever says it can read but not
+> write, one of these is wrong:
+>
+> 1. **Repository access** must be *Only select repositories* with `cute-wear`
+>    ticked. Choosing *Public repositories (read-only)* makes the key
+>    permanently read-only — it cannot save, even with the right permission.
+> 2. **Contents** must be *Read and write*, not *Read*.
+>
+> Fix either one, press **Update** on the key page, then reconnect.
+
 > **Keep the key private, like a password.** It can edit this one repository and
 > nothing else. If it leaks, delete it on that same GitHub page and make a new
 > one — your website is not affected.

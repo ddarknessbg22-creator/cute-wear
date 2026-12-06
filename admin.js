@@ -35,6 +35,17 @@ function detectRepo() {
 
 const repoCfg = detectRepo();
 
+const TOKEN_SETTINGS_URL = 'https://github.com/settings/personal-access-tokens';
+
+/** A key that can read the repo but not write to it. */
+class WriteDenied extends Error {
+  constructor(detail) {
+    super('Your access key can read this repository but GitHub will not let it write.');
+    this.guide = 'permissions';
+    this.detail = detail || '';
+  }
+}
+
 const KEY_TOKEN = 'cw_studio_token';
 const KEY_REMEMBER = 'cw_studio_remember';
 
@@ -103,6 +114,42 @@ function setStatus(msg, tone) {
   dom.status.dataset.tone = tone || '';
 }
 
+/** Explain a permission failure in terms of what to click, not GitHub jargon. */
+function explainWriteDenied(err) {
+  return 'The key can read this repository but GitHub will not let it write. ' +
+    'In the key settings check two things: ' +
+    '1) Repository access must be “Only select repositories” with cute-wear chosen — ' +
+    '“Public repositories (read-only)” can never write, even with the right permission. ' +
+    '2) Repository permissions → Contents must be “Read and write”. ' +
+    'Then save the key and connect again.' +
+    (err.detail ? ` (GitHub said: ${err.detail})` : '');
+}
+
+function renderError(container, err) {
+  container.innerHTML = '';
+  container.hidden = false;
+
+  const first = document.createElement('p');
+  first.textContent = err.guide === 'permissions' ? explainWriteDenied(err) : err.message;
+  container.appendChild(first);
+
+  if (err.guide === 'permissions') {
+    const link = document.createElement('a');
+    link.href = TOKEN_SETTINGS_URL;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Open key settings';
+    container.appendChild(link);
+  }
+}
+
+function showStudioError(err) {
+  setStatus(err.guide === 'permissions' ? explainWriteDenied(err) : err.message, 'err');
+  toast(err.guide === 'permissions'
+    ? 'Key cannot write — set Contents to “Read and write”.'
+    : err.message, 'err');
+}
+
 function b64encodeUtf8(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = '';
@@ -165,6 +212,10 @@ async function commitProducts(products, sha, message) {
   if (res.status === 409) {
     throw new Error('The catalogue changed elsewhere. Tap Reload, then save again.');
   }
+  if (res.status === 403) {
+    const body = await res.json().catch(() => ({}));
+    throw new WriteDenied(body.message);
+  }
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
     throw new Error(body.message || `Could not save (${res.status})`);
@@ -193,6 +244,10 @@ async function uploadImage(blob, path, message) {
       ...(sha ? { sha } : {})
     })
   });
+  if (res.status === 403) {
+    const body = await res.json().catch(() => ({}));
+    throw new WriteDenied(body.message);
+  }
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
     throw new Error(body.message || `Photo upload failed (${res.status})`);
@@ -256,6 +311,24 @@ function forgetToken() {
   } catch { /* ignore */ }
 }
 
+/**
+ * Can the key actually write? Creating a git blob needs Contents:write and
+ * does NOT create a commit, so it is a safe pre-flight check. Without this,
+ * a read-only key passes the permission check and only fails on first save.
+ */
+async function probeWrite() {
+  const res = await gh(`/repos/${repoCfg.owner}/${repoCfg.repo}/git/blobs`, {
+    method: 'POST',
+    body: JSON.stringify({ content: 'cute-wear write probe', encoding: 'utf-8' })
+  });
+  if (res.ok) return { ok: true };
+
+  let detail = '';
+  try { detail = (await res.json()).message || ''; } catch { /* no body */ }
+  if (res.status === 403) return { ok: false, detail };
+  return { ok: false, detail: detail || `GitHub returned ${res.status}.` };
+}
+
 async function verifyAccess() {
   const user = await ghJson('/user');
   if (!user.ok) {
@@ -274,13 +347,8 @@ async function verifyAccess() {
     throw new Error(`Could not open the repository (${repo.status}).`);
   }
 
-  const canPush = repo.body.permissions && (repo.body.permissions.push || repo.body.permissions.admin);
-  if (!canPush) {
-    throw new Error(
-      'The key can read this repository but not write to it. ' +
-      'Edit the key and set Contents to Read and write.'
-    );
-  }
+  const write = await probeWrite();
+  if (!write.ok) throw new WriteDenied(write.detail);
 
   return { login: user.body.login, repo: repo.body.full_name };
 }
@@ -603,8 +671,7 @@ async function save(event) {
     dom.saveBtn.textContent = 'Save changes';
     await refresh();
   } catch (err) {
-    setStatus(err.message, 'err');
-    toast(err.message, 'err');
+    showStudioError(err);
   } finally {
     dom.saveBtn.disabled = false;
     if (dom.saveBtn.textContent === 'Publishing…') dom.saveBtn.textContent = label;
@@ -652,8 +719,7 @@ async function removeProduct() {
     closeEditor();
     await refresh();
   } catch (err) {
-    setStatus(err.message, 'err');
-    toast(err.message, 'err');
+    showStudioError(err);
   } finally {
     dom.deleteBtn.disabled = false;
   }
@@ -679,8 +745,7 @@ function wire() {
     } catch (err) {
       forgetToken();
       token = null;
-      dom.gateError.textContent = err.message;
-      dom.gateError.hidden = false;
+      renderError(dom.gateError, err);
     } finally {
       dom.connect.disabled = false;
       dom.connect.textContent = 'Connect';
@@ -742,9 +807,10 @@ async function boot() {
   token = stored;
   try {
     await startSession();
-  } catch {
+  } catch (err) {
     forgetToken();
     token = null;
+    renderError(dom.gateError, err);
   }
 }
 
