@@ -1,395 +1,199 @@
-# Cute Wear - Owner Publishing Workflow
+# Cute Wear — Owner Guide
 
-This guide explains how to add, edit, and remove dresses from your Cute Wear catalogue using a secure, GitHub-based workflow. No backend server required.
-
-## 🎯 Overview
-
-Since GitHub Pages is static hosting, we use a **GitHub-backed content management workflow**:
-
-1. You edit the `assets/data/products.json` file
-2. Commit changes to your GitHub repository
-3. GitHub Pages automatically rebuilds and deploys your site
-4. Changes go live within 1-2 minutes
-
-This approach is:
-- ✅ **Secure** - No passwords or tokens in frontend code
-- ✅ **Free** - Uses GitHub's free hosting and Actions
-- ✅ **Version controlled** - Full history of all changes
-- ✅ **Simple** - Edit one JSON file to manage all products
+How to add, change and remove dresses on your website. No code required.
 
 ---
 
-## 📦 Adding a New Dress
+## The short version
 
-### Method 1: Direct GitHub Web Edit (Easiest)
+1. Open **`https://ddarknessbg22-creator.github.io/cute-wear/admin.html`**
+2. Paste your access key once
+3. Tap **+ New dress**, fill the form, add photos
+4. Tap **Save & publish**
+5. Your shop updates in about a minute
 
-1. Go to your repository on GitHub: `https://github.com/YOUR_USERNAME/cute-wear`
-2. Navigate to `assets/data/products.json`
-3. Click the **pencil icon (✏️)** to edit
-4. Add a new product object to the `products` array (see format below)
-5. Commit changes with a message like: `Add: New floral summer dress`
-6. Wait 1-2 minutes for GitHub Pages to deploy
+Bookmark that address — it is your control panel. It is not linked from the
+public site.
 
-### Method 2: Local Edit + Git Push
+---
 
-```bash
-# Clone your repo (first time only)
-git clone https://github.com/YOUR_USERNAME/cute-wear.git
-cd cute-wear
+## First time: create your access key
 
-# Edit the file
-# ... edit assets/data/products.json ...
+The shop is a static website, so there is no password server to log in to.
+Publishing is authorised by GitHub itself, using a personal access key that
+belongs to you. One key is enough, and you only do this once per device.
 
-# Commit and push
-git add assets/data/products.json
-git commit -m "Add: New floral summer dress"
-git push origin main
+1. Go to **https://github.com/settings/personal-access-tokens/new**
+2. **Token name:** `Cute Wear Studio`
+3. **Expiration:** 90 days (or whatever you prefer — you can always make a new one)
+4. **Repository access:** *Only select repositories* → **`cute-wear`**
+5. **Permissions → Repository permissions → Contents:** *Read and write*
+   - Leave every other permission alone
+6. Press **Generate token** and copy it. It starts with `github_pat_`
+7. Paste it into the Studio and press **Connect**
+
+> **Keep the key private, like a password.** It can edit this one repository and
+> nothing else. If it leaks, delete it on that same GitHub page and make a new
+> one — your website is not affected.
+
+### Why this is safe
+
+- The key is **never** written into the website files. There is nothing to steal
+  from the public code.
+- It lives **only in your browser**: until you close the tab, or on this device
+  if you tick "Remember on this device".
+- Anyone can *open* the Studio page, but only someone holding a write-capable key
+  can actually save. Publishing is checked by GitHub on every save.
+- A password typed into JavaScript would have been fake security — anyone could
+  read it. This is real authorisation.
+
+---
+
+## Adding a dress
+
+1. **+ New dress**
+2. **Photos** — tap *Add photos* and pick from your gallery. The first photo is
+   the cover. They are resized automatically, so phone photos are fine.
+3. **Name** and **Price** in taka
+4. **Availability** — In stock / Only a few left / Sold out
+5. **Category** — Casual, Party, Traditional or New Arrival
+6. **Description** — fabric, fit, occasion
+7. **Sizes** — tap the ones you offer; add anything unusual in the box
+8. **Colours** — tap the swatch to pick a colour, type its name
+9. **Save & publish**
+
+The dress appears at the top of your shop.
+
+### About the badges
+
+- **New** — shows a small "New" tag; useful for the first few weeks
+- **Sale** — shows a "Sale" tag
+
+Both are optional switches.
+
+### About "Sold out"
+
+A sold-out dress stays visible but is greyed out, and customers cannot start an
+order. That is usually better than deleting it — it shows the dress existed and
+sold.
+
+---
+
+## Editing a dress
+
+Tap it in the list on the left, change anything, then **Save changes**.
+
+## Deleting a dress
+
+Open it, tap **Delete**, confirm. The photos you uploaded stay in the repository
+(they cost nothing), but the dress disappears from the shop.
+
+---
+
+## What customers see
+
+- One catalogue with a single search box — they can search by name, colour or size
+- Tap a dress → photos, price, description, sizes, colours, availability
+- **Contact to Order** opens Facebook Messenger or WhatsApp with a message already
+  written for them:
+
+  > Hi Cute Wear! I'd like to order:
+  >
+  > Handwoven Cotton Saree Dress
+  > Ref dress-006 · Size S · Colour Crimson Red
+  > ৳3,800
+  >
+  > Is it available?
+
+  That gives you the dress, the reference number, the size, the colour and the
+  price — everything needed to confirm.
+
+---
+
+## Change your contact details
+
+In `script.js`, at the very top:
+
+```js
+const CONFIG = {
+  contact: {
+    facebook: 'https://m.me/YOUR_PAGE',       // your Messenger link
+    whatsapp: 'https://wa.me/8801712345678',  // digits only, with country code
+    email: 'hello@cutewear.com'
+  },
+  ...
+};
 ```
 
+Also update the same links in `index.html` (the Contact section and the footer),
+and the address and phone number in the footer.
+
+> These are placeholders right now. Replace them before you share the site.
+
 ---
 
-## 📝 Product JSON Format
+## Advanced: editing the catalogue file directly
 
-Each product must follow this exact structure:
+The Studio just writes `assets/data/products.json` for you. If you ever prefer
+to edit it by hand (for bulk changes), the file is a plain JSON list:
 
 ```json
 {
-  "id": "dress-013",
-  "name": "Your Dress Name",
-  "price": 3500,
-  "category": "casual",
-  "isNew": true,
-  "onSale": false,
-  "stock": "in-stock",
-  "description": "Detailed description of the dress...",
-  "sizes": ["XS", "S", "M", "L", "XL"],
-  "colors": [
-    { "name": "Color Name", "hex": "#HEXCODE", "image": null },
-    { "name": "Another Color", "hex": "#HEXCODE", "image": "https://..." }
-  ],
-  "images": [
-    "https://image-url-1.jpg",
-    "https://image-url-2.jpg",
-    "https://image-url-3.jpg"
+  "products": [
+    {
+      "id": "dress-013",
+      "name": "Dress name",
+      "price": 3500,
+      "category": "casual",
+      "isNew": true,
+      "onSale": false,
+      "stock": "in-stock",
+      "description": "…",
+      "sizes": ["S", "M", "L"],
+      "colors": [{ "name": "Blush Pink", "hex": "#E8B4B8", "image": null }],
+      "images": ["assets/images/products/my-photo.jpg"]
+    }
   ]
 }
 ```
 
-### Field Reference
+| Field | Values |
+|---|---|
+| `category` | `casual`, `party`, `traditional`, `new` |
+| `stock` | `in-stock`, `low-stock`, `out-of-stock` |
+| `price` | a number, no ৳ symbol |
+| `colors[].hex` | any `#RRGGBB` colour |
+| `images` | relative paths or full `https://` URLs |
 
-| Field | Required | Type | Description |
-|-------|----------|------|-------------|
-| `id` | Yes | String | Unique identifier (use `dress-XXX` format) |
-| `name` | Yes | String | Dress name (2-100 chars) |
-| `price` | Yes | Number | Price in BDT (no currency symbol) |
-| `category` | Yes | String | One of: `casual`, `party`, `traditional`, `new` |
-| `isNew` | No | Boolean | Shows "New" badge (default: false) |
-| `onSale` | No | Boolean | Shows "Sale" badge (default: false) |
-| `stock` | No | String | One of: `in-stock`, `low-stock`, `out-of-stock` |
-| `description` | Yes | String | Detailed description (10-2000 chars) |
-| `sizes` | Yes | Array | Array of size strings (e.g., `["S", "M", "L"]`) |
-| `colors` | Yes | Array | Array of color objects with `name`, `hex`, optional `image` |
-| `images` | Yes | Array | Array of image URLs (min 1, max 5 recommended) |
-
-### Category Values
-
-- `casual` → **Casual Wear**
-- `party` → **Party Wear**
-- `traditional` → **Traditional Wear**
-- `new` → **New Arrivals** (also shows in "New Arrivals" section)
-
-### Stock Values
-
-- `in-stock` → Green badge "In Stock"
-- `low-stock` → Yellow badge "Low Stock"
-- `out-of-stock` → Red badge "Out of Stock"
-
-### Color Object Format
-
-```json
-{
-  "name": "Blush Pink",
-  "hex": "#E8B4B8",
-  "image": "https://optional-pattern-image.jpg"
-}
-```
-
-- `hex` is used for color swatches
-- `image` is optional - for fabric/pattern images
+Validate the file at [jsonlint.com](https://jsonlint.com) before committing.
 
 ---
 
-## 🖼️ Image Guidelines
+## Photos
 
-### Recommended Specs
-- **Aspect ratio**: 3:4 (portrait) - e.g., 600×800, 900×1200, 1200×1600
-- **Format**: JPG or WebP
-- **Size**: Under 500KB each for fast loading
-- **Count**: 2-3 images per dress (main + detail/alternate angles)
+Uploaded photos go to `assets/images/products/` and are shrunk to a maximum of
+1200 pixels on the long edge as JPEG, so pages stay fast.
 
-### Image Hosting Options
-
-#### Option 1: GitHub Repository (Free, Simple)
-1. Create `assets/images/products/` folder in your repo
-2. Upload images there
-3. Reference as: `assets/images/products/dress-013-1.jpg`
-
-#### Option 2: Cloudinary (Free Tier - Recommended)
-1. Create free account at cloudinary.com
-2. Upload images, get URLs
-3. Auto-optimization, CDN delivery
-4. Reference as: `https://res.cloudinary.com/your-cloud/image/upload/...`
-
-#### Option 3: Imgur / ImgBB / PostImages
-- Free image hosting
-- Direct image links
-- Good for small catalogues
-
-#### Option 4: Your Own Domain/CDN
-- If you have hosting elsewhere
-- Best performance control
-
-> **Tip**: Use consistent naming: `dress-{id}-{number}.jpg` (e.g., `dress-013-1.jpg`, `dress-013-2.jpg`)
+The 12 sample dresses ship with simple illustrated artwork. Replace them with
+your own photos through the Studio — open the dress, add your photos, remove the
+old ones, save.
 
 ---
 
-## ✏️ Editing an Existing Dress
+## If something goes wrong
 
-1. Open `assets/data/products.json` on GitHub
-2. Find the product by `id`
-3. Modify any fields
-4. Commit changes
-
-### Common Edits
-- **Price change**: Update `price` value
-- **Stock update**: Change `stock` to `low-stock` or `out-of-stock`
-- **Add sale**: Set `onSale: true`
-- **New arrival**: Set `isNew: true` (auto-removes after 30 days manually)
-- **Update images**: Replace URLs in `images` array
-- **Add size/color**: Add to respective arrays
+| Problem | What to do |
+|---|---|
+| "That key was not accepted" | The key was copied incompletely, or expired. Make a new one. |
+| "The key can read … but not write" | Edit the key's permissions: Contents → Read and write |
+| "No access to owner/repo" | Check the repository name in the Studio's *Repository* section |
+| "The catalogue changed elsewhere" | Tap **Reload**, then save again |
+| Saved but the site looks old | Wait a minute, then pull to refresh |
+| Photos did not upload | Check your connection; very large files are rejected over 25 MB |
 
 ---
 
-## 🗑️ Removing a Dress
+## Cost
 
-1. Open `assets/data/products.json` on GitHub
-2. Delete the entire product object (including commas)
-3. Commit changes
-
-> **Alternative**: Set `stock: "out-of-stock"` to hide from main view but keep record
-
----
-
-## 🔄 Bulk Updates
-
-For multiple changes at once, edit locally:
-
-```bash
-# Pull latest
-git pull origin main
-
-# Edit products.json in your favorite editor
-# VS Code, Sublime, Notepad++, etc.
-
-# Validate JSON syntax before committing!
-# Use: cat assets/data/products.json | python -m json.tool
-
-# Commit and push
-git add assets/data/products.json
-git commit -m "Update: Seasonal collection refresh"
-git push origin main
-```
-
----
-
-## ✅ Validation Checklist
-
-Before committing, verify:
-
-- [ ] Valid JSON syntax (no trailing commas, proper brackets)
-- [ ] All required fields present
-- [ ] `id` is unique
-- [ ] `price` is a number (not string)
-- [ ] `category` is one of the 4 valid values
-- [ ] `stock` is one of the 3 valid values
-- [ ] `sizes` array has at least 1 item
-- [ ] `colors` array has at least 1 item with `name` and `hex`
-- [ ] `images` array has at least 1 valid URL
-- [ ] Image URLs are accessible (test in browser)
-- [ ] Description is meaningful (not placeholder text)
-
----
-
-## 🛠️ Helper Tools
-
-### Online JSON Validator
-- [jsonlint.com](https://jsonlint.com)
-- [codebeautify.org/jsonvalidator](https://codebeautify.org/jsonvalidator)
-
-### Generate Product JSON (Browser Console)
-Open your live site, open DevTools Console, and run:
-
-```javascript
-// Fill in your product details
-const productData = {
-  name: "Your Dress Name",
-  price: "3500",
-  category: "casual",
-  isNew: "true",
-  onSale: "false",
-  stock: "in-stock",
-  description: "Your detailed description...",
-  sizes: "XS, S, M, L, XL",
-  colors: "Blush Pink|#E8B4B8, Navy Blue|#1B2A4A",
-  images: "https://img1.jpg, https://img2.jpg"
-};
-
-// Generate JSON
-console.log(CuteWear.generateProductJSON(productData));
-```
-
-Copy the output and paste into `products.json`.
-
-### Validate Product Data (Browser Console)
-```javascript
-const errors = CuteWear.validateProductData(productData);
-if (errors.length) {
-  console.error('Validation errors:', errors);
-} else {
-  console.log('✅ Valid product data');
-}
-```
-
----
-
-## 🚀 Deployment & Going Live
-
-### Initial Setup (One Time)
-
-1. **Create GitHub Repository**
-   - Go to github.com/new
-   - Name: `cute-wear`
-   - Public (required for free GitHub Pages)
-   - Don't initialize with README
-
-2. **Upload Files**
-   ```bash
-   cd cute-wear
-   git init
-   git add .
-   git commit -m "Initial commit: Cute Wear boutique website"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/cute-wear.git
-   git push -u origin main
-   ```
-
-3. **Enable GitHub Pages**
-   - Go to Settings → Pages
-   - Source: "Deploy from a branch"
-   - Branch: `main` / `(root)`
-   - Save
-
-4. **Wait 1-2 minutes**, then visit: `https://YOUR_USERNAME.github.io/cute-wear/`
-
-### Custom Domain (Optional)
-1. In Settings → Pages → Custom domain: `cutewear.com`
-2. Add CNAME record in your DNS: `cutewear.com` → `YOUR_USERNAME.github.io`
-3. Enable "Enforce HTTPS"
-
----
-
-## 📱 Testing Your Changes
-
-After pushing changes:
-1. Wait for GitHub Actions to complete (check Actions tab)
-2. Visit your live site
-3. Hard refresh (Ctrl+Shift+R / Cmd+Shift+R)
-4. Check:
-   - New dress appears in correct category
-   - Images load properly
-   - Price displays correctly
-   - Contact buttons work
-   - Mobile layout looks good
-
----
-
-## 🆘 Troubleshooting
-
-### Changes Not Showing
-- Check GitHub Actions tab for build status
-- Clear browser cache (hard refresh)
-- Wait 2-3 minutes for CDN propagation
-
-### JSON Parse Error
-- Validate at jsonlint.com
-- Check for trailing commas
-- Ensure all strings are quoted
-
-### Images Not Loading
-- Verify URLs are direct image links (not HTML pages)
-- Check CORS if using external hosts
-- Try opening image URL directly in browser
-
-### Layout Broken
-- Check browser console for errors
-- Ensure all required fields present
-- Verify image aspect ratios (3:4 recommended)
-
----
-
-## 📞 Quick Reference Commands
-
-```bash
-# Clone repo
-git clone https://github.com/YOUR_USERNAME/cute-wear.git
-
-# Pull latest changes
-git pull origin main
-
-# Check status
-git status
-
-# Add and commit
-git add assets/data/products.json
-git commit -m "Add: New dress name"
-
-# Push to GitHub
-git push origin main
-
-# View commit history
-git log --oneline -10
-```
-
----
-
-## 💡 Pro Tips
-
-1. **Batch updates**: Make multiple changes in one commit
-2. **Use descriptive commit messages**: `Add: Floral summer dress`, `Fix: Price correction for dress-005`
-3. **Keep backups**: Download `products.json` periodically
-4. **Test locally**: Open `index.html` directly in browser before pushing
-5. **Image optimization**: Use TinyPNG or Squoosh before uploading
-6. **Seasonal cleanup**: Archive old products by moving to separate file
-
----
-
-## 🔐 Security Notes
-
-- **Never** commit API keys, tokens, or passwords
-- **Never** put sensitive data in `products.json`
-- Repository must be **Public** for free GitHub Pages
-- Only you (or collaborators you add) can push changes
-- All changes are tracked in Git history
-
----
-
-## 📚 Additional Resources
-
-- [GitHub Pages Docs](https://docs.github.com/en/pages)
-- [GitHub Actions for Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-- [JSON Specification](https://www.json.org/json-en.html)
-- [Unsplash for free images](https://unsplash.com)
-
----
-
-**Need help?** Open an issue on your GitHub repo or check the main README.md for support contacts.
+Everything here is free: GitHub Pages hosting, the repository, and the access
+key.

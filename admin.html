@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FDF6F0">
+<title>Cute Wear · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+</head>
+<body class="studio-body">
+
+<header class="studio-header">
+  <div class="studio-header__inner">
+    <a href="index.html" class="logo" aria-label="Back to the shop">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      <span class="logo-text">Cute Wear</span>
+    </a>
+    <span class="studio-badge">Studio</span>
+    <div class="studio-header__actions">
+      <span class="studio-who" id="who" hidden></span>
+      <button type="button" class="btn btn--ghost btn--sm" id="signout" hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="studio-main" id="app">
+
+  <!-- ============ 1. Connect screen ============ -->
+  <section class="studio-gate" id="gate">
+    <div class="gate-card">
+      <h1 class="gate-title">Publish dresses from your browser</h1>
+      <p class="gate-lede">
+        This page writes straight to your GitHub repository, the same place your
+        website is published from. Nothing is stored on a server — your access
+        key goes only into this browser.
+      </p>
+
+      <div class="gate-why">
+        <strong>Why a key?</strong>
+        <p>
+          The site is static, so there is no login server to check a password.
+          Instead, publishing is authorised by GitHub itself. Anyone can open
+          this page, but only someone holding a key with write access to the
+          repository can actually save anything. A password typed into
+          JavaScript would have been security theatre — this is real.
+        </p>
+      </div>
+
+      <details class="gate-steps">
+        <summary>How to create your key (one minute)</summary>
+        <ol>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+          <li><strong>Token name:</strong> Cute Wear Studio</li>
+          <li><strong>Expiration:</strong> 90 days</li>
+          <li><strong>Repository access:</strong> Only select repositories → <code>cute-wear</code></li>
+          <li><strong>Permissions → Repository permissions → Contents:</strong> Read and write</li>
+          <li>Generate, copy the key (<code>github_pat_…</code>), paste it below</li>
+        </ol>
+        <p class="gate-note">
+          Use a <em>fine-grained</em> key limited to this one repository — not a
+          classic token with access to everything. If you ever lose it, delete it
+          on that same page and nothing else is affected.
+        </p>
+      </details>
+
+      <form class="gate-form" id="gate-form" autocomplete="off">
+        <div class="field">
+          <label for="token">Access key</label>
+          <input type="password" id="token" name="token" placeholder="github_pat_…" spellcheck="false" required>
+        </div>
+
+        <details class="gate-advanced">
+          <summary>Repository</summary>
+          <div class="field-row">
+            <div class="field">
+              <label for="owner">Owner</label>
+              <input type="text" id="owner" spellcheck="false" required>
+            </div>
+            <div class="field">
+              <label for="repo">Repository</label>
+              <input type="text" id="repo" spellcheck="false" required>
+            </div>
+            <div class="field">
+              <label for="branch">Branch</label>
+              <input type="text" id="branch" spellcheck="false" required>
+            </div>
+          </div>
+        </details>
+
+        <label class="check">
+          <input type="checkbox" id="remember">
+          <span>Remember on this device</span>
+        </label>
+
+        <button type="submit" class="btn btn--primary btn--full" id="connect-btn">Connect</button>
+        <p class="gate-error" id="gate-error" role="alert" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ 2. Studio ============ -->
+  <section class="studio" id="studio" hidden>
+    <div class="studio-bar">
+      <div class="studio-bar__left">
+        <h1 class="studio-h1">Your dresses</h1>
+        <span class="studio-count" id="count"></span>
+      </div>
+      <div class="studio-bar__right">
+        <button type="button" class="btn btn--ghost btn--sm" id="reload" title="Reload from GitHub">Reload</button>
+        <button type="button" class="btn btn--primary btn--sm" id="new-btn">+ New dress</button>
+      </div>
+    </div>
+
+    <p class="studio-status" id="status" role="status" aria-live="polite" hidden></p>
+
+    <div class="studio-grid">
+
+      <!-- list -->
+      <div class="studio-list-pane">
+        <input type="search" class="list-search" id="list-search" placeholder="Find a dress…" aria-label="Find a dress">
+        <ul class="studio-list" id="list"></ul>
+        <p class="studio-empty" id="list-empty" hidden>No dresses yet. Tap “New dress”.</p>
+      </div>
+
+      <!-- editor -->
+      <div class="studio-editor" id="editor" hidden>
+
+        <div class="editor-head">
+          <h2 id="editor-title">New dress</h2>
+          <button type="button" class="icon-btn" id="close-editor" aria-label="Close editor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <form id="form" class="editor-form" autocomplete="off">
+
+          <!-- photos -->
+          <fieldset class="group">
+            <legend>Photos</legend>
+            <p class="hint">First photo is the cover. They are resized automatically, so upload straight from your phone.</p>
+            <div class="photo-grid" id="photos"></div>
+            <label class="upload-btn">
+              <input type="file" id="file-input" accept="image/*" multiple hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Add photos</span>
+            </label>
+          </fieldset>
+
+          <!-- essentials -->
+          <fieldset class="group">
+            <legend>The dress</legend>
+            <div class="field">
+              <label for="f-name">Name <span class="req">*</span></label>
+              <input type="text" id="f-name" required maxlength="80" placeholder="Floral Summer Midi Dress">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-price">Price (৳) <span class="req">*</span></label>
+                <input type="number" id="f-price" min="1" step="1" required placeholder="3200" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="f-stock">Availability</label>
+                <select id="f-stock">
+                  <option value="in-stock">In stock</option>
+                  <option value="low-stock">Only a few left</option>
+                  <option value="out-of-stock">Sold out</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-category">Category</label>
+              <select id="f-category">
+                <option value="casual">Casual Wear</option>
+                <option value="party">Party Wear</option>
+                <option value="traditional">Traditional Wear</option>
+                <option value="new">New Arrival</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-description">Description</label>
+              <textarea id="f-description" rows="4" maxlength="900"
+                        placeholder="Fabric, fit, occasion — what a customer would want to know."></textarea>
+              <span class="counter" id="desc-count">0 / 900</span>
+            </div>
+            <div class="switch-row">
+              <label class="check"><input type="checkbox" id="f-new"><span>Show a “New” badge</span></label>
+              <label class="check"><input type="checkbox" id="f-sale"><span>Show a “Sale” badge</span></label>
+            </div>
+          </fieldset>
+
+          <!-- sizes -->
+          <fieldset class="group">
+            <legend>Sizes available</legend>
+            <p class="hint">Tap to toggle. Add anything custom below.</p>
+            <div class="chip-set" id="size-presets"></div>
+            <div class="chip-add">
+              <input type="text" id="size-custom" placeholder="Add a size…" maxlength="12" aria-label="Add a custom size">
+              <button type="button" class="btn btn--ghost btn--sm" id="size-add">Add</button>
+            </div>
+            <div class="chip-set" id="size-selected"></div>
+          </fieldset>
+
+          <!-- colours -->
+          <fieldset class="group">
+            <legend>Colours available</legend>
+            <p class="hint">Customers pick one when they order.</p>
+            <div class="colour-rows" id="colours"></div>
+            <button type="button" class="btn btn--ghost btn--sm" id="colour-add">+ Add colour</button>
+          </fieldset>
+
+          <div class="editor-actions">
+            <button type="submit" class="btn btn--primary" id="save-btn">Save &amp; publish</button>
+            <button type="button" class="btn btn--ghost" id="cancel-btn">Cancel</button>
+            <button type="button" class="btn btn--danger" id="delete-btn" hidden>Delete</button>
+          </div>
+          <p class="hint publish-note">Saving updates the live site in about a minute.</p>
+        </form>
+      </div>
+
+      <div class="studio-placeholder" id="placeholder">
+        <p>Pick a dress to edit, or start a new one.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast-container" id="toasts" aria-live="polite" aria-atomic="true"></div>
+
+<div class="modal-scrim" id="confirm" hidden>
+  <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Delete this dress?</h2>
+    <p id="confirm-text">It will be removed from the website.</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn--danger" id="confirm-yes">Delete</button>
+      <button type="button" class="btn btn--ghost" id="confirm-no">Keep it</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

@@ -2,295 +2,161 @@
 
 > **Elegant dresses handpicked with love**
 
-A beautiful, responsive dress boutique website for **Cute Wear** — built with vanilla HTML, CSS, and JavaScript. No frameworks, no backend, free hosting on GitHub Pages.
+A dress boutique website for **Cute Wear** — vanilla HTML, CSS and JavaScript.
+No frameworks, no backend, no build step. Customers browse and message you to
+order; you publish dresses from a built-in owner studio.
 
-![Cute Wear Preview](assets/images/preview.jpg)
-
-## ✨ Features
-
-### 🛍️ Customer Experience
-- **Beautiful Product Catalogue** — Responsive grid with category filters & search
-- **Detailed Product Views** — Modal with image gallery, size/color selection, stock status
-- **Easy Contact & Ordering** — One-click Facebook Messenger & WhatsApp with pre-filled messages
-- **Mobile-First Design** — Works perfectly on phones, tablets, and desktops
-- **Fast & Accessible** — Semantic HTML, proper ARIA, optimized images
-
-### 👗 Product Management (Owner Only)
-- **Secure GitHub-based Workflow** — Edit `assets/data/products.json` to manage inventory
-- **No Backend Required** — Free hosting on GitHub Pages
-- **Version Controlled** — Full history of all changes
-- **Simple JSON Format** — Easy to understand and edit
-
-### 🎨 Design Highlights
-- Elegant boutique aesthetic with soft pastel colors
-- Playfair Display + DM Sans typography
-- Smooth animations & micro-interactions
-- Rounded product cards with hover effects
-- Premium spacing & visual hierarchy
+**Live:** https://ddarknessbg22-creator.github.io/cute-wear/
+**Studio:** https://ddarknessbg22-creator.github.io/cute-wear/admin.html
 
 ---
 
-## 🚀 Quick Start
+## How it works
 
-### 1. Fork / Clone This Repository
-```bash
-git clone https://github.com/YOUR_USERNAME/cute-wear.git
-cd cute-wear
-```
+| Who | What they can do |
+|---|---|
+| **Customers** | Browse, search, open a dress, contact you. Nothing else. |
+| **You** | Everything above, plus publish, edit and delete dresses from `/admin.html` |
 
-### 2. Customize Configuration
-Edit `script.js` — Update the `CONFIG.contact` object with your actual contact details:
-```javascript
-contact: {
-  facebook: 'https://m.me/YOUR_FACEBOOK_PAGE',
-  whatsapp: 'https://wa.me/YOUR_WHATSAPP_NUMBER',
-  email: 'hello@yourdomain.com',
-  phone: '+8801XXXXXXXXX'
-}
-```
-
-### 3. Add Your Products
-Edit `assets/data/products.json` with your dress catalogue. See [OWNER_WORKFLOW.md](OWNER_WORKFLOW.md) for detailed format.
-
-### 4. Deploy to GitHub Pages
-1. Push to your GitHub repository
-2. Go to **Settings → Pages**
-3. Source: **Deploy from a branch** → `main` / `(root)`
-4. Save → Your site lives at `https://YOUR_USERNAME.github.io/cute-wear/`
-
-### 5. (Optional) Custom Domain
-Add your domain in **Settings → Pages → Custom domain** and configure DNS.
+There are no customer accounts, no carts and no checkout. An order is a chat
+message you receive — pre-filled with the dress, its reference, the chosen size,
+colour and price.
 
 ---
 
-## 📁 Project Structure
+## Features
+
+**Shop**
+- One responsive catalogue grid — no category tabs to click through
+- A single search box (name, colour, size, description)
+- Dress detail view: photo gallery, price, description, sizes, colours, stock
+- Messengers/WhatsApp ordering with a pre-filled, itemised message
+- Mobile-first, keyboard accessible, no layout shift
+
+**Owner studio (`admin.html`)**
+- Add, edit and delete dresses from the browser — no code, no JSON by hand
+- Photo upload straight from a phone camera roll, resized in the browser
+- Size chips, colour pickers, stock state, New/Sale badges
+- Publishes by committing to GitHub, so the live site updates in about a minute
+- Authorised by a GitHub access key held only in your browser
+
+---
+
+## Project structure
 
 ```
 cute-wear/
-├── index.html              # Main HTML file
-├── styles.css              # All styles (CSS custom properties, responsive)
-├── script.js               # Vanilla JS (catalogue, modal, filters, contact)
-├── README.md               # This file
-├── OWNER_WORKFLOW.md       # Detailed owner publishing guide
+├── index.html              shop
+├── styles.css              shop styles
+├── script.js               shop behaviour
+├── admin.html              owner studio
+├── admin.css               studio styles
+├── admin.js                studio logic + GitHub API
 ├── assets/
-│   ├── data/
-│   │   └── products.json   # Product catalogue (edit this to manage products)
+│   ├── data/products.json  the catalogue (the studio writes this)
 │   └── images/
-│       ├── favicon.svg     # Site favicon
-│       └── placeholder.svg # Fallback image
+│       ├── products/       dress photos
+│       ├── favicon.svg
+│       └── placeholder.svg
+├── tools/
+│   └── generate_dress_images.py   regenerates the sample artwork
+├── OWNER_WORKFLOW.md       how to publish dresses (start here)
+└── README.md
 ```
 
 ---
 
-## 🛠️ Technology Stack
+## Publishing dresses
 
-| Layer | Technology |
-|-------|------------|
-| **HTML** | HTML5, Semantic markup, ARIA attributes |
-| **CSS** | CSS3, Custom Properties, Flexbox, Grid, Media Queries |
-| **JS** | Vanilla ES6+, Modules pattern, IntersectionObserver |
-| **Fonts** | Google Fonts: Playfair Display + DM Sans (CDN, with system serif fallback) |
-| **Hosting** | GitHub Pages (free, HTTPS, CDN) |
-| **Images** | Local SVG artwork in `assets/images/products/` — no external image host, nothing can 404 |
-| **Theme** | Deliberately light-only (fixed boutique palette); ignores the phone's dark-mode setting |
+Open **`/admin.html`**, connect once with a GitHub access key, then use the form.
+Full step-by-step instructions, including creating the key, are in
+[OWNER_WORKFLOW.md](OWNER_WORKFLOW.md).
 
----
+### The security model, plainly
 
-## 📱 Browser Support
+GitHub Pages is static hosting, so there is no server to check a password. Rather
+than fake it with a JavaScript password (which anyone can read), the studio is
+authorised by **GitHub itself**:
 
-| Browser | Version |
-|---------|---------|
-| Chrome | 90+ |
-| Firefox | 88+ |
-| Safari | 14+ |
-| Edge | 90+ |
-| Mobile Safari | iOS 14+ |
-| Chrome Mobile | Android 10+ |
+- The site contains **no credentials** — there is nothing to leak in the code.
+- You supply a *fine-grained* personal access token scoped to this one
+  repository, with `Contents: Read and write`.
+- It is kept in `sessionStorage`, or `localStorage` only if you tick
+  "Remember on this device".
+- The token is only ever sent to `api.github.com`.
+- Anyone can open the page; only a key holder can save. GitHub checks that on
+  every write.
 
-Graceful degradation for older browsers.
+This is a genuine authorisation boundary rather than an obfuscated URL.
 
 ---
 
-## 🎯 Customization Guide
+## Local preview
 
-### Colors & Branding
-Edit CSS custom properties in `styles.css`:
-```css
-:root {
-  --color-pink: #E8B4B8;        /* Primary accent */
-  --color-pink-dark: #D4A0A5;   /* Hover states */
-  --color-cream: #FDF6F0;       /* Background */
-  --color-text: #3D3D3D;        /* Primary text */
-  /* ... more variables */
-}
-```
-
-### Typography
-```css
-:root {
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'DM Sans', -apple-system, sans-serif;
-}
-```
-
-### Contact Links
-Update in `script.js`:
-```javascript
-const CONFIG = {
-  contact: {
-    facebook: 'https://m.me/yourpage',
-    whatsapp: 'https://wa.me/8801XXXXXXXXX',
-    email: 'hello@yourdomain.com',
-    phone: '+8801XXXXXXXXX'
-  }
-};
-```
-
----
-
-## 📦 Product Management
-
-### Adding a Dress
-1. Edit `assets/data/products.json`
-2. Add new object to `products` array
-3. Commit & push → Auto-deploys in ~1 minute
-
-### Product Fields
-```json
-{
-  "id": "dress-013",
-  "name": "Dress Name",
-  "price": 3500,
-  "category": "casual|party|traditional",
-  "isNew": true,
-  "onSale": false,
-  "stock": "in-stock|low-stock|out-of-stock",
-  "description": "Detailed description...",
-  "sizes": ["XS", "S", "M", "L"],
-  "colors": [{"name": "Red", "hex": "#FF0000"}],
-  "images": ["https://img1.jpg", "https://img2.jpg"]
-}
-```
-
-See [OWNER_WORKFLOW.md](OWNER_WORKFLOW.md) for complete guide.
-
----
-
-## 🔧 Development
-
-### Local Preview
-Simply open `index.html` in your browser, or use a local server:
 ```bash
-# Python 3
-python -m http.server 8000
-
-# Node.js
-npx serve .
-
-# PHP
-php -S localhost:8000
+cd cute-wear
+python3 -m http.server 8000
+# open http://localhost:8000
 ```
 
-### Code Style
-- 2-space indentation
-- Semantic class names (BEM-ish)
-- CSS custom properties for theming
-- Vanilla JS with no dependencies
+`admin.html` works locally too — it derives the repository from the URL on
+GitHub Pages, and you can type the owner/repo manually in the *Repository*
+section otherwise.
 
 ---
 
-## ♿ Accessibility
+## Customising
 
-- ✅ Semantic HTML5 elements
-- ✅ ARIA labels & roles
-- ✅ Focus management (modal trap)
-- ✅ Keyboard navigation
-- ✅ Color contrast (WCAG AA)
-- ✅ Reduced motion support
-- ✅ Screen reader announcements
-- ✅ Alt text for all images
+| What | Where |
+|---|---|
+| Contact links | `CONFIG.contact` at the top of `script.js`, plus the same links in `index.html` |
+| Colours | `:root` custom properties in `styles.css` |
+| Fonts | `--font-heading`, `--font-body` in `styles.css` |
+| Shop text | `index.html` |
+| Sample dress artwork | `tools/generate_dress_images.py` |
 
----
+### The theme is deliberately light-only
 
-## 📄 License
-
-MIT License — Feel free to use for your own boutique!
-
-```
-MIT License
-
-Copyright (c) 2025 Cute Wear
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software...
-```
+Cute Wear has a fixed boutique palette — warm cream and soft pink. It does not
+follow the phone's dark-mode setting. An automatic dark theme made the cream
+header and hero go black while the logo turned white and vanished, and the footer
+went light with white links. A boutique brand is better served by one consistent
+look, so `color-scheme: light` is declared and no `prefers-color-scheme` override
+exists.
 
 ---
 
-## 🤝 Support & Contributing
+## Technology
 
-### Need Help?
-- Open a [GitHub Issue](https://github.com/YOUR_USERNAME/cute-wear/issues)
-- Check [OWNER_WORKFLOW.md](OWNER_WORKFLOW.md) for common questions
+| Layer | |
+|---|---|
+| HTML | HTML5, semantic landmarks, ARIA |
+| CSS | Custom properties, Grid, Flexbox, no framework |
+| JS | Vanilla ES2020, `fetch`, `FileReader`, canvas image resize |
+| Fonts | Playfair Display + DM Sans (Google Fonts CDN, system fallback) |
+| Hosting | GitHub Pages |
+| Images | Local files under `assets/images/products/` — nothing hotlinked, so nothing can 404 |
+| Owner writes | GitHub Contents API, browser-held fine-grained token |
 
-### Want to Contribute?
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a Pull Request
-
----
-
-## 🙏 Acknowledgments
-
-- **Fonts**: [Google Fonts](https://fonts.google.com) — Playfair Display & DM Sans
-- **Sample Images**: [Unsplash](https://unsplash.com) — Beautiful dress photography
-- **Icons**: Custom SVG icons
-- **Inspiration**: Boutique fashion websites worldwide
+No dependencies, no bundler, no `package.json`.
 
 ---
 
-## 📞 Contact
+## Browser support
 
-**Cute Wear Boutique**
-- 📍 Dhaka, Bangladesh
-- 📧 hello@cutewear.com
-- 📱 +880 1XXX XXXXXX
-- 💬 [Facebook Messenger](https://m.me/cutewear)
-- 💚 [WhatsApp](https://wa.me/8801XXXXXXXXX)
+Chrome/Edge 90+, Firefox 88+, Safari 14+, iOS 14+, Android 10+.
+The studio additionally needs `createImageBitmap` (or falls back to `<img>`).
 
 ---
 
-**Made with 💖 for small business owners who deserve beautiful websites without the complexity.**
+## Accessibility
+
+Semantic landmarks, labelled controls, visible focus rings, 44 px touch targets,
+`aria-pressed` on size and colour chips, `role="status"` on live counts, Escape to
+close dialogs, and `prefers-reduced-motion` support.
 
 ---
 
-## 🎨 About the sample images
+## License
 
-The 12 sample dresses ship with **locally generated SVG artwork** (`assets/images/products/dress-XXX-1.svg` and `-2.svg`), not stock photographs.
-
-Two reasons:
-
-1. **Nothing can break.** There is no external image host to go offline or rate-limit you, so no product card can ever show a broken image.
-2. **They are tiny.** All 24 files together are about 108 KB, versus several MB of JPEGs.
-
-They are placeholders so you can see the finished layout. **Replace them with your real dress photos** when you are ready — see below.
-
-### Swapping in your own photos
-
-1. Put your photos in `assets/images/products/` (JPG or WebP, portrait 3:4, ideally under 300 KB each).
-2. Point each dress at them in `assets/data/products.json`:
-
-```json
-"images": [
-  "assets/images/products/my-dress-front.jpg",
-  "assets/images/products/my-dress-back.jpg"
-]
-```
-
-That is the only change needed. Any URL also works (`https://...`) if you prefer an external image host.
-
-> The generator script stays in `tools/generate_dress_images.py` if you ever want to re-run or restyle the placeholder artwork. You can delete it once your photos are in.
+MIT — use it for your own shop.

@@ -28,9 +28,8 @@
             </button>
 
             <ul class="nav-menu" id="nav-menu" role="list">
-                <li><a href="/" class="nav-link active" aria-current="page">Home</a></li>
-                <li><a href="#collection" class="nav-link">Collection</a></li>
-                <li><a href="#new-arrivals" class="nav-link">New Arrivals</a></li>
+                <li><a href="#" class="nav-link active" aria-current="page">Home</a></li>
+                <li><a href="#collection" class="nav-link">Dresses</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
                 <li><a href="https://www.facebook.com/cutewear" class="nav-link nav-link--social" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -41,101 +40,75 @@
         </nav>
     </header>
 
-    <!-- Hero Section -->
     <main role="main">
+        <!-- Hero -->
         <section class="hero" aria-labelledby="hero-title">
             <div class="container">
                 <div class="hero-content">
                     <h1 id="hero-title" class="hero-title">Find Your Perfect Style</h1>
                     <p class="hero-subtitle">Discover beautiful outfits, handpicked with love</p>
-                    <a href="#collection" class="btn btn--primary btn--large">Browse Collection</a>
+                    <a href="#collection" class="btn btn--primary btn--large">Browse Dresses</a>
                 </div>
             </div>
         </section>
 
-        <!-- Welcome Section -->
+        <!-- Welcome -->
         <section class="welcome" aria-labelledby="welcome-title">
             <div class="container">
                 <div class="welcome-content">
                     <h2 id="welcome-title" class="section-title">Welcome to Cute Wear</h2>
                     <div class="welcome-text">
-                        <p>We believe every woman deserves to feel beautiful and confident. Our curated collection features elegant dresses for every occasion — from casual daywear to stunning evening gowns.</p>
-                        <p>Each piece is carefully selected for quality, comfort, and timeless style. Browse our collection and find the dress that speaks to you.</p>
+                        <p>We believe every woman deserves to feel beautiful and confident. Our collection features elegant dresses for every occasion — from easy daywear to evening pieces.</p>
+                        <p>Each piece is chosen for quality, comfort and timeless style. Browse below, then message us to order.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Featured Dresses -->
-        <section class="featured" aria-labelledby="featured-title">
-            <div class="container">
-                <div class="section-header">
-                    <h2 id="featured-title" class="section-title">Featured Dresses</h2>
-                    <a href="#collection" class="btn btn--outline">View All</a>
-                </div>
-                <div class="product-grid" id="featured-grid" role="list" aria-label="Featured dresses">
-                    <!-- Populated by JavaScript -->
-                </div>
-            </div>
-        </section>
-
-        <!-- New Arrivals -->
-        <section class="new-arrivals" id="new-arrivals" aria-labelledby="new-arrivals-title">
-            <div class="container">
-                <div class="section-header">
-                    <h2 id="new-arrivals-title" class="section-title">New Arrivals</h2>
-                    <a href="#collection" class="btn btn--outline">View All</a>
-                </div>
-                <div class="product-grid" id="new-arrivals-grid" role="list" aria-label="New arrival dresses">
-                    <!-- Populated by JavaScript -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Collection / Catalogue -->
+        <!-- Collection: one search bar, one grid -->
         <section class="collection" id="collection" aria-labelledby="collection-title">
             <div class="container">
-                <header class="section-header">
-                    <h2 id="collection-title" class="section-title">Our Collection</h2>
-                </header>
+                <h2 id="collection-title" class="section-title">Our Dresses</h2>
 
-                <div class="collection-toolbar" role="search" aria-label="Product filters and search">
-                    <div class="search-wrapper">
-                        <label for="search-input" class="visually-hidden">Search dresses</label>
-                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <path d="M21 21l-4.35-4.35"></path>
+                <div class="search-wrapper">
+                    <label for="search-input" class="visually-hidden">Search dresses</label>
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    <input type="search" id="search-input" class="search-input"
+                           placeholder="Search by name, colour or size…"
+                           aria-label="Search dresses by name, colour or size"
+                           autocomplete="off">
+                    <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
                         </svg>
-                        <input type="search" id="search-input" class="search-input" placeholder="Search dresses..." aria-label="Search dresses by name">
-                    </div>
-                    <div class="filter-group" role="group" aria-labelledby="filter-label">
-                        <span id="filter-label" class="visually-hidden">Filter by category</span>
-                        <button class="filter-btn active" data-filter="all" aria-pressed="true">All Dresses</button>
-                        <button class="filter-btn" data-filter="new" aria-pressed="false">New Arrivals</button>
-                        <button class="filter-btn" data-filter="casual" aria-pressed="false">Casual Wear</button>
-                        <button class="filter-btn" data-filter="party" aria-pressed="false">Party Wear</button>
-                        <button class="filter-btn" data-filter="traditional" aria-pressed="false">Traditional Wear</button>
-                    </div>
+                    </button>
                 </div>
+
+                <p class="results-count" id="results-count" role="status" aria-live="polite"></p>
 
                 <div class="product-grid" id="collection-grid" role="list" aria-label="All dresses">
                     <!-- Populated by JavaScript -->
                 </div>
 
                 <div class="no-results" id="no-results" hidden>
-                    <p>No dresses match your search. Try a different filter or search term.</p>
+                    <p>No dresses match that search.</p>
+                    <button type="button" class="btn btn--outline" id="reset-search">Show all dresses</button>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
+        <!-- Contact -->
         <section class="contact" id="contact" aria-labelledby="contact-title">
             <div class="container">
                 <h2 id="contact-title" class="section-title">Get in Touch</h2>
                 <div class="contact-grid">
                     <div class="contact-info">
                         <h3>Ready to Order?</h3>
-                        <p>Found something you love? Contact us directly to place your order or ask any questions.</p>
+                        <p>Tap any dress and choose <strong>Contact to Order</strong>. The message comes pre-filled with the dress name, reference, your size and colour — so you only have to press send.</p>
                         <div class="contact-methods">
                             <a href="https://m.me/cutewear" class="contact-method" target="_blank" rel="noopener noreferrer" aria-label="Message us on Facebook Messenger">
                                 <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -144,9 +117,7 @@
                                 <span>Facebook Messenger</span>
                             </a>
                             <a href="https://wa.me/8801XXXXXXXXX" class="contact-method" target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp">
-                                <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/>
-                                </svg>
+                                <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
                                 <span>WhatsApp</span>
                             </a>
                         </div>
@@ -163,12 +134,8 @@
                                 <input type="email" id="email" name="email" required autocomplete="email">
                             </div>
                             <div class="form-group">
-                                <label for="phone">Phone Number (Optional)</label>
-                                <input type="tel" id="phone" name="phone" autocomplete="tel">
-                            </div>
-                            <div class="form-group">
                                 <label for="message">Message</label>
-                                <textarea id="message" name="message" rows="5" required placeholder="Tell us about the dress you're interested in..."></textarea>
+                                <textarea id="message" name="message" rows="4" required placeholder="Which dress are you interested in?"></textarea>
                             </div>
                             <button type="submit" class="btn btn--primary btn--full">Send Message</button>
                         </form>
@@ -206,9 +173,8 @@
                     <h4>Quick Links</h4>
                     <nav aria-label="Footer navigation">
                         <ul>
-                            <li><a href="/">Home</a></li>
-                            <li><a href="#collection">Collection</a></li>
-                            <li><a href="#new-arrivals">New Arrivals</a></li>
+                            <li><a href="#">Home</a></li>
+                            <li><a href="#collection">Dresses</a></li>
                             <li><a href="#contact">Contact</a></li>
                         </ul>
                     </nav>
@@ -225,12 +191,11 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2025 Cute Wear. All rights reserved.</p>
-                <p class="footer-credit">Built with care for your boutique</p>
             </div>
         </div>
     </footer>
 
-    <!-- Product Detail Modal -->
+    <!-- Product detail -->
     <dialog class="product-modal" id="product-modal" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-overlay" tabindex="-1"></div>
         <div class="modal-content" role="document">
@@ -245,9 +210,7 @@
                     <div class="main-image-wrapper">
                         <img id="modal-main-image" src="" alt="" class="modal-main-image">
                     </div>
-                    <div class="thumbnails" id="modal-thumbnails" role="list" aria-label="Product image thumbnails">
-                        <!-- Populated by JavaScript -->
-                    </div>
+                    <div class="thumbnails" id="modal-thumbnails" role="list" aria-label="Product image thumbnails"></div>
                 </div>
                 <div class="modal-info">
                     <span class="modal-category" id="modal-category"></span>
@@ -256,29 +219,27 @@
                     <p class="modal-description" id="modal-description"></p>
                     <div class="modal-details">
                         <div class="detail-group">
-                            <label>Available Sizes:</label>
+                            <span class="detail-label">Size</span>
                             <div class="size-chips" id="modal-sizes"></div>
                         </div>
                         <div class="detail-group">
-                            <label>Available Colors:</label>
+                            <span class="detail-label">Colour</span>
                             <div class="color-chips" id="modal-colors"></div>
                         </div>
                         <div class="detail-group">
-                            <label>Status:</label>
+                            <span class="detail-label">Availability</span>
                             <span class="status-badge" id="modal-status"></span>
                         </div>
                     </div>
                     <div class="modal-actions">
-                        <button class="btn btn--primary btn--large contact-order-btn" id="modal-contact-btn">
+                        <button class="btn btn--primary btn--large" id="modal-contact-btn" type="button">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                             </svg>
                             Contact to Order
                         </button>
-                        <a href="https://wa.me/8801XXXXXXXXX" class="btn btn--outline btn--large" target="_blank" rel="noopener noreferrer" id="modal-whatsapp-btn">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/>
-                            </svg>
+                        <a href="#" class="btn btn--outline btn--large" target="_blank" rel="noopener noreferrer" id="modal-whatsapp-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
                             WhatsApp Order
                         </a>
                     </div>
@@ -287,7 +248,6 @@
         </div>
     </dialog>
 
-    <!-- Toast Notification -->
     <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
     <script src="script.js"></script>
