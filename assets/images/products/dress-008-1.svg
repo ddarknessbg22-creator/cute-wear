@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Sequin Party Mini Dress">
+  <title>Sequin Party Mini Dress</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#FBF6F1"/>
+      <stop offset="55%" stop-color="#F6EDE5"/>
+      <stop offset="100%" stop-color="#EFE4DA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="34%" r="52%">
+      <stop offset="0%" stop-color="#E0E1E4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#E0E1E4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7A6250" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7A6250" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <ellipse cx="300" cy="300" rx="250" ry="270" fill="url(#glow)"/>
+  <ellipse cx="300" cy="726" rx="168" ry="26" fill="url(#floor)"/>
+  <defs>
+    <linearGradient id="cloth" x1="0.15" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#CDCFD5"/>
+      <stop offset="42%" stop-color="#B9BDC4"/>
+      <stop offset="100%" stop-color="#898C91"/>
+    </linearGradient>
+    <linearGradient id="clothSoft" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#CDCFD5" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#898C91" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- long sleeves hugging the arms -->
+  <path d="M268,250 L242,266 L234,452 L258,458 L262,332 Z" fill="url(#clothSoft)"/>
+  <path d="M332,250 L358,266 L366,452 L342,458 L338,332 Z" fill="url(#clothSoft)"/>
+  <!-- short skirt -->
+  <path d="M258,400 Q300,414 342,400 L378,516 Q300,540 222,516 Z" fill="url(#cloth)"/>
+  <!-- fitted bodice high neck -->
+  <path d="M266,238 L334,238 L338,400 Q300,414 262,400 Z" fill="url(#cloth)"/>
+  <path d="M266,238 L334,238 L334,266 L266,266 Z" fill="#7A7D81" opacity="0.9"/>
+  <path d="M274,238 Q300,252 326,238" fill="none" stroke="#4E4F52" stroke-width="2" opacity="0.4"/>
+  <!-- sequins -->
+  <g fill="#FFFFFF" opacity="0.55">
+    <circle cx="282" cy="292" r="2"/><circle cx="300" cy="278" r="2"/>
+    <circle cx="318" cy="292" r="2"/><circle cx="290" cy="322" r="2"/>
+    <circle cx="310" cy="322" r="2"/><circle cx="300" cy="352" r="2"/>
+    <circle cx="280" cy="382" r="2"/><circle cx="320" cy="382" r="2"/>
+    <circle cx="262" cy="446" r="2"/><circle cx="300" cy="470" r="2"/>
+    <circle cx="338" cy="446" r="2"/><circle cx="282" cy="494" r="2"/>
+    <circle cx="320" cy="496" r="2"/><circle cx="248" cy="360" r="2"/>
+    <circle cx="352" cy="360" r="2"/>
+  </g>
+  <path d="M300,418 L300,528" fill="none" stroke="#4E4F52" stroke-width="1.7" stroke-linecap="round" opacity="0.25"/>
+  <path d="M276,420 L262,524" fill="none" stroke="#4E4F52" stroke-width="1.7" stroke-linecap="round" opacity="0.25"/>
+  <path d="M324,420 L338,524" fill="none" stroke="#4E4F52" stroke-width="1.7" stroke-linecap="round" opacity="0.25"/>  <g fill="#FFFFFF" opacity="0.35">
+    <circle cx="374.0" cy="470.0" r="2.4"/>
+    <circle cx="364.1" cy="493.0" r="2.4"/>
+    <circle cx="337.0" cy="509.8" r="2.4"/>
+    <circle cx="300.0" cy="516.0" r="2.4"/>
+    <circle cx="263.0" cy="509.8" r="2.4"/>
+    <circle cx="235.9" cy="493.0" r="2.4"/>
+    <circle cx="226.0" cy="470.0" r="2.4"/>
+    <circle cx="235.9" cy="447.0" r="2.4"/>
+    <circle cx="263.0" cy="430.2" r="2.4"/>
+    <circle cx="300.0" cy="424.0" r="2.4"/>
+    <circle cx="337.0" cy="430.2" r="2.4"/>
+    <circle cx="364.1" cy="447.0" r="2.4"/>
+  </g>
+</svg>

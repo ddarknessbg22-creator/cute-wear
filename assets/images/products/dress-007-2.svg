@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Linen Summer Sundress">
+  <title>Linen Summer Sundress</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#FBF6F1"/>
+      <stop offset="55%" stop-color="#F6EDE5"/>
+      <stop offset="100%" stop-color="#EFE4DA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="34%" r="52%">
+      <stop offset="0%" stop-color="#F2C0B5" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F2C0B5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7A6250" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7A6250" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <ellipse cx="300" cy="300" rx="250" ry="270" fill="url(#glow)"/>
+  <ellipse cx="300" cy="726" rx="168" ry="26" fill="url(#floor)"/>
+  <defs>
+    <linearGradient id="cloth" x1="0.15" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#EA9989"/>
+      <stop offset="42%" stop-color="#E2725B"/>
+      <stop offset="100%" stop-color="#A75443"/>
+    </linearGradient>
+    <linearGradient id="clothSoft" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#EA9989" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#A75443" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- tiered skirt -->
+  <path d="M256,404 Q300,418 344,404 L392,540 Q300,566 208,540 Z" fill="url(#cloth)"/>
+  <path d="M210,536 Q300,562 390,536 L424,690 Q300,726 176,690 Z" fill="url(#cloth)"/>
+  <path d="M210,536 Q300,562 390,536" fill="none" stroke="#6C372C" stroke-width="2" opacity="0.35"/>
+  <!-- bodice square neck -->
+  <path d="M256,246 L344,246 L344,406 Q300,420 256,406 Z" fill="url(#cloth)"/>
+  <path d="M268,246 L268,286 L332,286 L332,246 Z" fill="#FBF6F1" opacity="0.0"/>
+  <path d="M268,250 L268,290 L332,290 L332,250" fill="none" stroke="#6C372C" stroke-width="2.2" opacity="0.45"/>
+  <!-- straps -->
+  <path d="M264,250 L272,205" stroke="#A35242" stroke-width="7" stroke-linecap="round"/>
+  <path d="M336,250 L328,205" stroke="#A35242" stroke-width="7" stroke-linecap="round"/>
+  <!-- pockets hint -->
+  <path d="M232,586 Q244,574 256,586" fill="none" stroke="#6C372C" stroke-width="2" opacity="0.3"/>
+  <path d="M344,586 Q356,574 368,586" fill="none" stroke="#6C372C" stroke-width="2" opacity="0.3"/>
+  <path d="M300,420 L300,706" fill="none" stroke="#6C372C" stroke-width="1.9" stroke-linecap="round" opacity="0.26"/>
+  <path d="M276,424 Q266,556 252,700" fill="none" stroke="#6C372C" stroke-width="1.9" stroke-linecap="round" opacity="0.26"/>
+  <path d="M324,424 Q334,556 348,700" fill="none" stroke="#6C372C" stroke-width="1.9" stroke-linecap="round" opacity="0.26"/>
+</svg>

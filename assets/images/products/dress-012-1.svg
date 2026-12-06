@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Off-Shoulder Party Dress">
+  <title>Off-Shoulder Party Dress</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#FBF6F1"/>
+      <stop offset="55%" stop-color="#F6EDE5"/>
+      <stop offset="100%" stop-color="#EFE4DA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="34%" r="52%">
+      <stop offset="0%" stop-color="#F5DDDF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F5DDDF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7A6250" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7A6250" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <ellipse cx="300" cy="300" rx="250" ry="270" fill="url(#glow)"/>
+  <ellipse cx="300" cy="726" rx="168" ry="26" fill="url(#floor)"/>
+  <defs>
+    <linearGradient id="cloth" x1="0.15" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#EEC9CC"/>
+      <stop offset="42%" stop-color="#E8B4B8"/>
+      <stop offset="100%" stop-color="#AC8588"/>
+    </linearGradient>
+    <linearGradient id="clothSoft" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#EEC9CC" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#AC8588" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M258,400 Q300,414 342,400 L392,566 Q300,592 208,566 Z" fill="url(#cloth)"/>
+  <path d="M258,400 Q300,414 342,400 L392,566 Q300,592 208,566 Z" fill="url(#sheen)" opacity="0.4"/>
+  <!-- fitted bodice -->
+  <path d="M258,286 Q300,272 342,286 L342,402 Q300,416 258,402 Z" fill="url(#cloth)"/>
+  <!-- off shoulder band + sleeves -->
+  <path d="M246,276 Q300,252 354,276 L354,300 Q300,278 246,300 Z" fill="#ECC0C3" opacity="0.95"/>
+  <path d="M246,278 Q210,286 202,314 L214,340 Q224,308 248,300 Z" fill="url(#clothSoft)"/>
+  <path d="M354,278 Q390,286 398,314 L386,340 Q376,308 352,300 Z" fill="url(#clothSoft)"/>
+  <!-- sweetheart neckline hint -->
+  <path d="M270,284 Q300,306 330,284" fill="none" stroke="#6F5658" stroke-width="2" opacity="0.4"/>
+  <path d="M300,416 L300,580" fill="none" stroke="#6F5658" stroke-width="1.9" stroke-linecap="round" opacity="0.28"/>
+  <path d="M278,418 Q266,500 254,578" fill="none" stroke="#6F5658" stroke-width="1.9" stroke-linecap="round" opacity="0.28"/>
+  <path d="M322,418 Q334,500 346,578" fill="none" stroke="#6F5658" stroke-width="1.9" stroke-linecap="round" opacity="0.28"/>
+</svg>

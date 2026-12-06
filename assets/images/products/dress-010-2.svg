@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Silk Blend Anarkali">
+  <title>Silk Blend Anarkali</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#FBF6F1"/>
+      <stop offset="55%" stop-color="#F6EDE5"/>
+      <stop offset="100%" stop-color="#EFE4DA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="34%" r="52%">
+      <stop offset="0%" stop-color="#C68C8C" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#C68C8C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7A6250" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7A6250" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <ellipse cx="300" cy="300" rx="250" ry="270" fill="url(#glow)"/>
+  <ellipse cx="300" cy="726" rx="168" ry="26" fill="url(#floor)"/>
+  <defs>
+    <linearGradient id="cloth" x1="0.15" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#A44747"/>
+      <stop offset="42%" stop-color="#800000"/>
+      <stop offset="100%" stop-color="#5F0000"/>
+    </linearGradient>
+    <linearGradient id="clothSoft" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#A44747" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#5F0000" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- huge flare -->
+  <path d="M258,400 Q300,414 342,400 L442,730 Q300,762 158,730 Z" fill="url(#cloth)"/>
+  <path d="M258,400 Q300,414 342,400 L442,730 Q300,762 158,730 Z" fill="url(#sheen)" opacity="0.34"/>
+  <!-- kalis / panel folds -->
+  <path d="M300,414 L300,752" fill="none" stroke="#380000" stroke-width="2.0" stroke-linecap="round" opacity="0.24"/>
+  <path d="M284,412 Q258,580 216,742" fill="none" stroke="#380000" stroke-width="2.0" stroke-linecap="round" opacity="0.24"/>
+  <path d="M316,412 Q342,580 384,742" fill="none" stroke="#380000" stroke-width="2.0" stroke-linecap="round" opacity="0.24"/>
+  <path d="M272,410 Q236,570 188,736" fill="none" stroke="#380000" stroke-width="2.0" stroke-linecap="round" opacity="0.24"/>
+  <path d="M328,410 Q364,570 412,736" fill="none" stroke="#380000" stroke-width="2.0" stroke-linecap="round" opacity="0.24"/>
+  <!-- fitted bodice -->
+  <path d="M262,238 Q300,228 338,238 L342,398 Q300,412 258,398 Z" fill="url(#cloth)"/>
+  <!-- sleeves -->
+  <path d="M262,246 Q228,282 226,352 L252,372 L258,300 Z" fill="url(#clothSoft)"/>
+  <path d="M338,246 Q372,282 374,352 L348,372 L342,300 Z" fill="url(#clothSoft)"/>
+  <!-- embroidered yoke -->
+  <path d="M268,244 Q300,236 332,244 L334,300 Q300,310 266,300 Z" fill="#993333" opacity="0.9"/>
+  <path d="M268,244 Q300,236 332,244" fill="none" stroke="#D8AE63" stroke-width="3" opacity="0.85"/>
+  <path d="M266,300 Q300,310 334,300" fill="none" stroke="#D8AE63" stroke-width="2.4" opacity="0.7"/>
+  <g fill="#D8AE63" opacity="0.7">
+    <circle cx="284" cy="268" r="2.4"/><circle cx="300" cy="272" r="2.6"/>
+    <circle cx="316" cy="268" r="2.4"/><circle cx="292" cy="290" r="2"/>
+    <circle cx="308" cy="290" r="2"/>
+  </g>
+  <path d="M158,730 Q300,762 442,730" fill="none" stroke="#D8AE63" stroke-width="4" opacity="0.85"/>
+</svg>

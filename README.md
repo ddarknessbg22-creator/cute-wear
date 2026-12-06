@@ -89,9 +89,10 @@ cute-wear/
 | **HTML** | HTML5, Semantic markup, ARIA attributes |
 | **CSS** | CSS3, Custom Properties, Flexbox, Grid, Media Queries |
 | **JS** | Vanilla ES6+, Modules pattern, IntersectionObserver |
-| **Fonts** | Google Fonts: Playfair Display + DM Sans |
+| **Fonts** | Google Fonts: Playfair Display + DM Sans (CDN, with system serif fallback) |
 | **Hosting** | GitHub Pages (free, HTTPS, CDN) |
-| **Images** | External CDN (Unsplash) or self-hosted |
+| **Images** | Local SVG artwork in `assets/images/products/` — no external image host, nothing can 404 |
+| **Theme** | Deliberately light-only (fixed boutique palette); ignores the phone's dark-mode setting |
 
 ---
 
@@ -264,3 +265,32 @@ copies of the Software...
 ---
 
 **Made with 💖 for small business owners who deserve beautiful websites without the complexity.**
+
+---
+
+## 🎨 About the sample images
+
+The 12 sample dresses ship with **locally generated SVG artwork** (`assets/images/products/dress-XXX-1.svg` and `-2.svg`), not stock photographs.
+
+Two reasons:
+
+1. **Nothing can break.** There is no external image host to go offline or rate-limit you, so no product card can ever show a broken image.
+2. **They are tiny.** All 24 files together are about 108 KB, versus several MB of JPEGs.
+
+They are placeholders so you can see the finished layout. **Replace them with your real dress photos** when you are ready — see below.
+
+### Swapping in your own photos
+
+1. Put your photos in `assets/images/products/` (JPG or WebP, portrait 3:4, ideally under 300 KB each).
+2. Point each dress at them in `assets/data/products.json`:
+
+```json
+"images": [
+  "assets/images/products/my-dress-front.jpg",
+  "assets/images/products/my-dress-back.jpg"
+]
+```
+
+That is the only change needed. Any URL also works (`https://...`) if you prefer an external image host.
+
+> The generator script stays in `tools/generate_dress_images.py` if you ever want to re-run or restyle the placeholder artwork. You can delete it once your photos are in.

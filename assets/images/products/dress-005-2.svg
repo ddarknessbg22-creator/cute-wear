@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Satin Cocktail Dress">
+  <title>Satin Cocktail Dress</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#FBF6F1"/>
+      <stop offset="55%" stop-color="#F6EDE5"/>
+      <stop offset="100%" stop-color="#EFE4DA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="34%" r="52%">
+      <stop offset="0%" stop-color="#989FAE" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#989FAE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7A6250" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7A6250" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <ellipse cx="300" cy="300" rx="250" ry="270" fill="url(#glow)"/>
+  <ellipse cx="300" cy="726" rx="168" ry="26" fill="url(#floor)"/>
+  <defs>
+    <linearGradient id="cloth" x1="0.15" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#5B667D"/>
+      <stop offset="42%" stop-color="#1B2A4A"/>
+      <stop offset="100%" stop-color="#141F37"/>
+    </linearGradient>
+    <linearGradient id="clothSoft" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#5B667D" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#141F37" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M254,396 Q300,412 346,396 L404,628 Q300,662 196,628 Z" fill="url(#cloth)"/>
+  <path d="M254,396 Q300,412 346,396 L404,628 Q300,662 196,628 Z" fill="url(#sheen)" opacity="0.4"/>
+  <!-- wrap bodice -->
+  <path d="M258,238 L342,238 L346,396 Q300,412 254,396 Z" fill="url(#cloth)"/>
+  <path d="M258,238 L300,300 L254,396 L258,340 Z" fill="#5F6A80" opacity="0.9"/>
+  <path d="M342,238 L300,300 L346,396 L342,340 Z" fill="#172440" opacity="0.95"/>
+  <path d="M258,238 L300,300 L342,238" fill="none" stroke="#0C1322" stroke-width="2.2" opacity="0.6"/>
+  <!-- sleeves 3/4 -->
+  <path d="M258,244 L214,300 L222,404 L252,392 L254,266 Z" fill="url(#clothSoft)"/>
+  <path d="M342,244 L386,300 L378,404 L348,392 L346,266 Z" fill="url(#clothSoft)"/>
+  <!-- tie belt -->
+  <path d="M258,386 L342,386 L342,414 L258,414 Z" fill="#131D34" opacity="0.9"/>
+  <path d="M300,404 Q294,436 284,452" stroke="#131D34" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M300,404 Q316,430 330,444" stroke="#131D34" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M278,418 Q264,520 250,620" fill="none" stroke="#0C1322" stroke-width="1.9" stroke-linecap="round" opacity="0.28"/>
+  <path d="M322,418 Q336,520 350,620" fill="none" stroke="#0C1322" stroke-width="1.9" stroke-linecap="round" opacity="0.28"/>
+</svg>

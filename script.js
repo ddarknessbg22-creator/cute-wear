@@ -611,9 +611,8 @@ function getSampleProducts() {
         { name: 'Floral Yellow', hex: '#F5E6A0', image: null }
       ],
       images: [
-        'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1562157873-818b0701d30d?w=600&h=800&fit=crop'
+        'assets/images/products/dress-001-1.svg',
+        'assets/images/products/dress-001-2.svg'
       ]
     },
     {
@@ -633,8 +632,8 @@ function getSampleProducts() {
         { name: 'Champagne', hex: '#F7E7CE', image: null }
       ],
       images: [
-        'https://images.unsplash.com/photo-1566174053879-31a68575e9be?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop'
+        'assets/images/products/dress-002-1.svg',
+        'assets/images/products/dress-002-2.svg'
       ]
     },
     {
@@ -654,8 +653,8 @@ function getSampleProducts() {
         { name: 'Powder Blue', hex: '#B0E0E6', image: null }
       ],
       images: [
-        'https://images.unsplash.com/photo-1583391733956-3750e0342cf5?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1600180758890-88a33b43886e?w=600&h=800&fit=crop'
+        'assets/images/products/dress-003-1.svg',
+        'assets/images/products/dress-003-2.svg'
       ]
     },
     {
@@ -674,8 +673,8 @@ function getSampleProducts() {
         { name: 'Dark Wash', hex: '#3B5D8C', image: null }
       ],
       images: [
-        'https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&h=800&fit=crop'
+        'assets/images/products/dress-004-1.svg',
+        'assets/images/products/dress-004-2.svg'
       ]
     },
     {
@@ -695,8 +694,8 @@ function getSampleProducts() {
         { name: 'Lavender', hex: '#E6E6FA', image: null }
       ],
       images: [
-        'https://images.unsplash.com/photo-1566174053879-31a68575e9be?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop'
+        'assets/images/products/dress-005-1.svg',
+        'assets/images/products/dress-005-2.svg'
       ]
     },
     {
@@ -716,8 +715,8 @@ function getSampleProducts() {
         { name: 'Forest Green', hex: '#228B22', image: null }
       ],
       images: [
-        'https://images.unsplash.com/photo-1583391733956-3750e0342cf5?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1600180758890-88a33b43886e?w=600&h=800&fit=crop'
+        'assets/images/products/dress-006-1.svg',
+        'assets/images/products/dress-006-2.svg'
       ]
     },
     {
@@ -737,8 +736,8 @@ function getSampleProducts() {
         { name: 'Sky Blue', hex: '#87CEEB', image: null }
       ],
       images: [
-        'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop'
+        'assets/images/products/dress-007-1.svg',
+        'assets/images/products/dress-007-2.svg'
       ]
     },
     {
@@ -758,8 +757,8 @@ function getSampleProducts() {
         { name: 'Rose Quartz', hex: '#E8B4B8', image: null }
       ],
       images: [
-        'https://images.unsplash.com/photo-1566174053879-31a68575e9be?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop'
+        'assets/images/products/dress-008-1.svg',
+        'assets/images/products/dress-008-2.svg'
       ]
     },
     {
@@ -779,8 +778,8 @@ function getSampleProducts() {
         { name: 'Mustard', hex: '#FFDB58', image: null }
       ],
       images: [
-        'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop'
+        'assets/images/products/dress-009-1.svg',
+        'assets/images/products/dress-009-2.svg'
       ]
     },
     {
@@ -800,8 +799,8 @@ function getSampleProducts() {
         { name: 'Gold Beige', hex: '#F5E6A0', image: null }
       ],
       images: [
-        'https://images.unsplash.com/photo-1583391733956-3750e0342cf5?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1600180758890-88a33b43886e?w=600&h=800&fit=crop'
+        'assets/images/products/dress-010-1.svg',
+        'assets/images/products/dress-010-2.svg'
       ]
     },
     {
@@ -821,8 +820,8 @@ function getSampleProducts() {
         { name: 'Black', hex: '#1A1A1A', image: null }
       ],
       images: [
-        'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop'
+        'assets/images/products/dress-011-1.svg',
+        'assets/images/products/dress-011-2.svg'
       ]
     },
     {
@@ -842,8 +841,8 @@ function getSampleProducts() {
         { name: 'Ivory', hex: '#FFFFF0', image: null }
       ],
       images: [
-        'https://images.unsplash.com/photo-1566174053879-31a68575e9be?w=600&h=800&fit=crop',
-        'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop'
+        'assets/images/products/dress-012-1.svg',
+        'assets/images/products/dress-012-2.svg'
       ]
     }
   ];
@@ -944,9 +943,6 @@ async function init() {
 
   // Add loaded class for CSS animations
   document.body.classList.add('loaded');
-
-  // Announce ready for screen readers
-  showToast('Welcome to Cute Wear!', 'info');
 }
 
 // Start the app when DOM is ready

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Elegant Evening Gown">
+  <title>Elegant Evening Gown</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#FBF6F1"/>
+      <stop offset="55%" stop-color="#F6EDE5"/>
+      <stop offset="100%" stop-color="#EFE4DA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="34%" r="52%">
+      <stop offset="0%" stop-color="#989FAE" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#989FAE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7A6250" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7A6250" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <ellipse cx="300" cy="300" rx="250" ry="270" fill="url(#glow)"/>
+  <ellipse cx="300" cy="726" rx="168" ry="26" fill="url(#floor)"/>
+  <defs>
+    <linearGradient id="cloth" x1="0.15" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#5B667D"/>
+      <stop offset="42%" stop-color="#1B2A4A"/>
+      <stop offset="100%" stop-color="#141F37"/>
+    </linearGradient>
+    <linearGradient id="clothSoft" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#5B667D" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#141F37" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M256,398 Q300,414 344,398 L400,724 Q300,752 200,724 Z" fill="url(#cloth)"/>
+  <path d="M256,398 Q300,414 344,398 L400,724 Q300,752 200,724 Z" fill="url(#sheen)" opacity="0.45"/>
+  <path d="M262,392 Q252,250 268,214 Q300,254 332,214 Q348,250 338,392 Q300,408 262,392 Z" fill="url(#cloth)"/>
+  <path d="M268,214 Q300,254 332,214" fill="none" stroke="#0D1424" stroke-width="2.5" opacity="0.6"/>
+  <path d="M266,392 Q300,406 334,392" fill="none" stroke="#0D1424" stroke-width="2" opacity="0.4"/>
+  <path d="M300,412 L300,736" fill="none" stroke="#0D1424" stroke-width="2.2" stroke-linecap="round" opacity="0.28"/>
+  <path d="M278,420 Q264,570 250,712" fill="none" stroke="#0D1424" stroke-width="2.2" stroke-linecap="round" opacity="0.28"/>
+  <path d="M322,420 Q336,570 350,712" fill="none" stroke="#0D1424" stroke-width="2.2" stroke-linecap="round" opacity="0.28"/>
+  <path d="M290,412 Q284,560 272,724" fill="none" stroke="#0D1424" stroke-width="2.2" stroke-linecap="round" opacity="0.28"/>
+  <!-- beaded bodice sparkle -->
+  <g fill="#5F6A80" opacity="0.9">
+    <circle cx="284" cy="300" r="2.2"/><circle cx="300" cy="316" r="2.2"/>
+    <circle cx="316" cy="300" r="2.2"/><circle cx="292" cy="340" r="2"/>
+    <circle cx="308" cy="352" r="2"/><circle cx="300" cy="284" r="1.8"/>
+  </g>
+</svg>

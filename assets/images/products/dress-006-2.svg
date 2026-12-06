@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Handwoven Cotton Saree Dress">
+  <title>Handwoven Cotton Saree Dress</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#FBF6F1"/>
+      <stop offset="55%" stop-color="#F6EDE5"/>
+      <stop offset="100%" stop-color="#EFE4DA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="34%" r="52%">
+      <stop offset="0%" stop-color="#AABCF2" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#AABCF2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7A6250" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7A6250" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <ellipse cx="300" cy="300" rx="250" ry="270" fill="url(#glow)"/>
+  <ellipse cx="300" cy="726" rx="168" ry="26" fill="url(#floor)"/>
+  <defs>
+    <linearGradient id="cloth" x1="0.15" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#7693E9"/>
+      <stop offset="42%" stop-color="#4169E1"/>
+      <stop offset="100%" stop-color="#304EA6"/>
+    </linearGradient>
+    <linearGradient id="clothSoft" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#7693E9" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#304EA6" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- skirt -->
+  <path d="M256,398 Q300,414 344,398 L398,690 Q300,718 202,690 Z" fill="url(#cloth)"/>
+  <!-- pleats -->
+  <path d="M240,690 L300,410 L316,412 L268,692 Z" fill="#6B8AE8" opacity="0.75"/>
+  <path d="M268,692 L316,412 L330,414 L296,694 Z" fill="#395CC6" opacity="0.7"/>
+  <!-- blouse -->
+  <path d="M262,242 Q300,232 338,242 L342,392 Q300,406 258,392 Z" fill="url(#cloth)"/>
+  <path d="M262,260 L222,300 L228,356 L258,346 L260,300 Z" fill="url(#clothSoft)"/>
+  <path d="M338,260 L378,300 L372,356 L342,346 L340,300 Z" fill="url(#clothSoft)"/>
+  <!-- blouse neckline -->
+  <path d="M278,242 Q300,278 322,242 Q300,252 278,242 Z" fill="#1D2E63" opacity="0.5"/>
+  <!-- pallu: diagonal sash from left shoulder to right hip -->
+  <path d="M262,244 L288,232 L348,388 L320,404 Z" fill="#5C7EE5" opacity="0.96"/>
+  <!-- pallu tail falling from the right hip to the hem -->
+  <path d="M348,386 L378,406 L398,684 L352,700 Z" fill="#4C72E3" opacity="0.9"/>
+  <path d="M262,244 L288,232 L348,388 L320,404 Z" fill="none" stroke="#D8AE63" stroke-width="2.6" opacity="0.7"/>
+  <path d="M378,406 L398,684" fill="none" stroke="#D8AE63" stroke-width="2.6" opacity="0.6"/>
+  <path d="M202,690 Q300,718 398,690" fill="none" stroke="#D8AE63" stroke-width="4" opacity="0.85"/>
+  <path d="M286,404 Q276,540 262,684" fill="none" stroke="#1D2E63" stroke-width="1.8" stroke-linecap="round" opacity="0.24"/>
+  <path d="M320,406 Q330,540 344,684" fill="none" stroke="#1D2E63" stroke-width="1.8" stroke-linecap="round" opacity="0.24"/>
+</svg>

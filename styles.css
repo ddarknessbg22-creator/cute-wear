@@ -65,16 +65,20 @@
   --z-toast: 1100;
 }
 
-/* Dark mode support (optional, for future) */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-cream: #1A1A1A;
-    --color-cream-dark: #242424;
-    --color-white: #1F1F1F;
-    --color-text: #F5F5F5;
-    --color-text-light: #CCCCCC;
-    --color-border: #333333;
-  }
+/* ------------------------------------------------------------------
+   Theme is intentionally light-only.
+   Cute Wear is a fixed boutique brand palette (warm cream + soft pink).
+   An automatic dark theme previously inverted the cream backgrounds while
+   the header/footer kept hard-coded light values, producing an unreadable,
+   mismatched page on phones set to dark mode. A boutique brand keeps one
+   consistent look instead, so the site always renders as designed.
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--color-cream);
 }
 
 /* ========================================
